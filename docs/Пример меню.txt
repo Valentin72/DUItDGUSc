@@ -1,0 +1,21 @@
+1. ИСТОЧНИК И ИЗМЕРИТЕЛЬ | 2x2 | Poseidon.Regulator, Multimeter.MainLcd, Rza.AllChannels, Multimeter.SlotGrid
+  * [L1] Выход: 10А/200А/U | Action=CycleOutputType | EnabledWhen=PsuEnabled==false
+  * [L2] Род тока: AC/DC | Action=CycleAcDc | EnabledWhen=PsuEnabled==false
+  * [L3] Диапазон U/I | Action=CycleSupplyRange | EnabledWhen=PsuEnabled==false
+  * [L4] Фильтр 1000 мкФ | Action=ToggleCapFilter | EnabledWhen=PsuEnabled==false
+  * [R1] ПУСК / СТОП | Action=TogglePsu | Style=Accent | When=PsuEnabled==true | Confirm=Подать напряжение на выход?
+  * [R2] В протокол | Action=LogProtocol | Style=Active
+  [R4] Настройки защиты | 1x2 | Basic.SpinBox(Label=Порог тока;Var=PsuCurrentLimit;Max=20;Step=0.5;Unit=А), Cpc.Assessment(Label=ДОПУСК;Var=Current;Nominal=1.5;TolPct=5.0)
+    * [L1] Сброс порога | Action=SetTag:PsuCurrentLimit=1.5
+    [L2] Калибровка нуля | 1x1 | Basic.Progress(Label=Калибровка АЦП;Value=85)
+
+2. АВТОРАМПА (ПОИСК Kв) | 2x2 | Cpc.Ramping, Basic.SpinBox(Label=Предел рампы;Var=RampEnd;Min=5;Max=300;Step=5;Unit=В), Basic.SpinBox(Label=Шаг рампы;Var=RampStep;Min=0.1;Max=10;Step=0.1;Unit=В)
+  * [L1] Старт / Стоп рампы | Action=ToggleTag:RampEnable | Style=Accent | When=RampEnable==1
+  * [R1] Записать Kв | Action=LogProtocol | Style=Active | EnabledWhen=RampEnable==0
+
+3. ОСЦИЛЛОГРАФ LECROY | 1x1 | Oscilloscope.LeCroy
+  * [L1] Развертка 2 мс | Action=SetTag:ScopeTimeDiv=2
+  * [L2] Развертка 5 мс | Action=SetTag:ScopeTimeDiv=5
+  * [R1] RUN / STOP | Action=ToggleHold | Style=Accent | When=IsHold==true
+
+4. ПРОТОКОЛ ИСПЫТАНИЙ | 1x1 | Protocol.Table

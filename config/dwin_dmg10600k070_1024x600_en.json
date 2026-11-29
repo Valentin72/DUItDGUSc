@@ -1,0 +1,115 @@
+{
+  "InitialNodeId": "dwin.splash",
+  "ScreenWidth": 1024,
+  "ScreenHeight": 600,
+  "DeviceName": "DUItDGUSc HMI",
+  "HeaderStatusTemplate": "DMG10600K070_03WN (1024x600)",
+  "Nodes": [
+    {
+      "Id": "dwin.splash",
+      "Title": "1. SPLASH — DMG10600K070_03WN",
+      "SoftKeys": {
+        "Tab1": { "Label": "SPLASH", "NavigateTo": "dwin.splash", "Style": "Active" },
+        "Tab2": { "Label": "VOLTMETER", "NavigateTo": "dwin.volt" },
+        "Tab3": { "Label": "AMMETER", "NavigateTo": "dwin.amp" },
+        "Tab4": { "Label": "OHMMETER", "NavigateTo": "dwin.ohm" },
+        "Tab5": { "Label": "SETTINGS", "NavigateTo": "dwin.settings" },
+        "R5":   { "Label": "Next ▶", "NavigateTo": "dwin.volt", "Style": "Accent" }
+      },
+      "Layout": {
+        "Mode": "Grid", "Rows": 1, "Columns": 1,
+        "Widgets": [
+          { "WidgetType": "Basic.Image", "Row": 0, "Col": 0, "RowSpan": 1, "ColSpan": 1, "Parameters": { "Path": "assets/splash_1024x600_en.png" } }
+        ]
+      }
+    },
+    {
+      "Id": "dwin.volt",
+      "Title": "2. VOLTMETER (AC / DC)",
+      "ParentNodeId": "dwin.splash",
+      "SoftKeys": {
+        "Tab1": { "Label": "SPLASH", "NavigateTo": "dwin.splash" },
+        "Tab2": { "Label": "VOLTMETER", "NavigateTo": "dwin.volt", "Style": "Active" },
+        "Tab3": { "Label": "AMMETER", "NavigateTo": "dwin.amp" },
+        "Tab4": { "Label": "OHMMETER", "NavigateTo": "dwin.ohm" },
+        "Tab5": { "Label": "SETTINGS", "NavigateTo": "dwin.settings" },
+        "L5":   { "Label": "◀ Back", "NavigateTo": "dwin.splash" },
+        "R5":   { "Label": "Next ▶", "NavigateTo": "dwin.amp", "Style": "Accent" }
+      },
+      "Layout": {
+        "Mode": "Grid", "Rows": 2, "Columns": 2,
+        "Widgets": [
+          { "WidgetType": "Basic.ArtisticVar", "Row": 0, "Col": 0, "RowSpan": 1, "ColSpan": 1, "Parameters": { "Title": "INPUT VOLTAGE, V", "Var": "Voltage", "IntDigits": "3", "FracDigits": "1", "DigitHeight": "72", "Folder": "digits_green" } },
+          { "WidgetType": "Basic.Gauge", "Row": 0, "Col": 1, "RowSpan": 2, "ColSpan": 1, "Parameters": { "Title": "VOLTAGE SCALE (0..300 V)", "Var": "Voltage", "Min": "0", "Max": "300", "Unit": "В" } },
+          { "WidgetType": "Basic.TagText", "Row": 1, "Col": 0, "RowSpan": 1, "ColSpan": 1, "Parameters": { "Title": "MAINS STATUS", "Var": "NetState", "States": "0=OK 230V;1=UNDERVOLTAGE;2=OVERVOLTAGE;3=PHASE LOSS" } }
+        ]
+      }
+    },
+    {
+      "Id": "dwin.amp",
+      "Title": "3. LOAD AMMETER",
+      "ParentNodeId": "dwin.volt",
+      "SoftKeys": {
+        "Tab1": { "Label": "SPLASH", "NavigateTo": "dwin.splash" },
+        "Tab2": { "Label": "VOLTMETER", "NavigateTo": "dwin.volt" },
+        "Tab3": { "Label": "AMMETER", "NavigateTo": "dwin.amp", "Style": "Active" },
+        "Tab4": { "Label": "OHMMETER", "NavigateTo": "dwin.ohm" },
+        "Tab5": { "Label": "SETTINGS", "NavigateTo": "dwin.settings" },
+        "L5":   { "Label": "◀ Back", "NavigateTo": "dwin.volt" },
+        "R5":   { "Label": "Next ▶", "NavigateTo": "dwin.ohm", "Style": "Accent" }
+      },
+      "Layout": {
+        "Mode": "Grid", "Rows": 2, "Columns": 2,
+        "Widgets": [
+          { "WidgetType": "Basic.ArtisticVar", "Row": 0, "Col": 0, "RowSpan": 1, "ColSpan": 1, "Parameters": { "Title": "LOAD CURRENT, A", "Var": "Current", "IntDigits": "2", "FracDigits": "2", "DigitHeight": "72", "Folder": "digits_green" } },
+          { "WidgetType": "Basic.Progress", "Row": 0, "Col": 1, "RowSpan": 1, "ColSpan": 1, "Parameters": { "Title": "CHANNEL LOAD (%)", "Var": "Current", "Min": "0", "Max": "20" } },
+          { "WidgetType": "Basic.TagText", "Row": 1, "Col": 0, "RowSpan": 1, "ColSpan": 2, "Parameters": { "Title": "MEASUREMENT RANGE", "Var": "AmpRange", "States": "0=AUTO (0..20 A);1=FINE (0..2 A);2=OVERLOAD" } }
+        ]
+      }
+    },
+    {
+      "Id": "dwin.ohm",
+      "Title": "4. OHMMETER / CONTINUITY",
+      "ParentNodeId": "dwin.amp",
+      "SoftKeys": {
+        "Tab1": { "Label": "SPLASH", "NavigateTo": "dwin.splash" },
+        "Tab2": { "Label": "VOLTMETER", "NavigateTo": "dwin.volt" },
+        "Tab3": { "Label": "AMMETER", "NavigateTo": "dwin.amp" },
+        "Tab4": { "Label": "OHMMETER", "NavigateTo": "dwin.ohm", "Style": "Active" },
+        "Tab5": { "Label": "SETTINGS", "NavigateTo": "dwin.settings" },
+        "L5":   { "Label": "◀ Back", "NavigateTo": "dwin.amp" },
+        "R5":   { "Label": "Next ▶", "NavigateTo": "dwin.settings", "Style": "Accent" }
+      },
+      "Layout": {
+        "Mode": "Grid", "Rows": 2, "Columns": 2,
+        "Widgets": [
+          { "WidgetType": "Basic.ArtisticVar", "Row": 0, "Col": 0, "RowSpan": 1, "ColSpan": 2, "Parameters": { "Title": "CIRCUIT RESISTANCE, Ohm", "Var": "Resistance", "IntDigits": "4", "FracDigits": "1", "DigitHeight": "76", "Folder": "digits_green" } },
+          { "WidgetType": "Basic.TagText", "Row": 1, "Col": 0, "RowSpan": 1, "ColSpan": 1, "Parameters": { "Title": "CONTINUITY STATUS", "Var": "OhmStatus", "States": "0=SHORT (< 50 Ohm);1=NORMAL;2=OPEN (> 10 kOhm)" } },
+          { "WidgetType": "Basic.Text", "Row": 1, "Col": 1, "RowSpan": 1, "ColSpan": 1, "Parameters": { "Text": "Test current: 1.0 mA | Input protection up to 250 V" } }
+        ]
+      }
+    },
+    {
+      "Id": "dwin.settings",
+      "Title": "5. DEVICE SETTINGS",
+      "ParentNodeId": "dwin.ohm",
+      "SoftKeys": {
+        "Tab1": { "Label": "SPLASH", "NavigateTo": "dwin.splash" },
+        "Tab2": { "Label": "VOLTMETER", "NavigateTo": "dwin.volt" },
+        "Tab3": { "Label": "AMMETER", "NavigateTo": "dwin.amp" },
+        "Tab4": { "Label": "OHMMETER", "NavigateTo": "dwin.ohm" },
+        "Tab5": { "Label": "SETTINGS", "NavigateTo": "dwin.settings", "Style": "Active" },
+        "L5":   { "Label": "◀ Back", "NavigateTo": "dwin.ohm" }
+      },
+      "Layout": {
+        "Mode": "Grid", "Rows": 2, "Columns": 2,
+        "Widgets": [
+          { "WidgetType": "Basic.NumInput", "Row": 0, "Col": 0, "RowSpan": 1, "ColSpan": 1, "Parameters": { "Title": "Umax Threshold, V", "Var": "UmaxLimit", "Min": "100", "Max": "300", "Step": "1", "Value": "250" } },
+          { "WidgetType": "Basic.NumInput", "Row": 0, "Col": 1, "RowSpan": 1, "ColSpan": 1, "Parameters": { "Title": "Imax Threshold, A", "Var": "ImaxLimit", "Min": "1", "Max": "20", "Step": "0.5", "Value": "16" } },
+          { "WidgetType": "Basic.TagText", "Row": 1, "Col": 0, "RowSpan": 1, "ColSpan": 1, "Parameters": { "Title": "UART Baud Rate", "Var": "BaudRateIdx", "States": "0=9600 bps;1=38400 bps;2=115200 bps" } },
+          { "WidgetType": "Basic.NumInput", "Row": 1, "Col": 1, "RowSpan": 1, "ColSpan": 1, "Parameters": { "Title": "DWIN Backlight, %", "Var": "Backlight", "Min": "10", "Max": "100", "Step": "10", "Value": "80" } }
+        ]
+      }
+    }
+  ]
+}

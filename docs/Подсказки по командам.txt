@@ -1,0 +1,74 @@
+
+1. Проверка текущего состояния
+
+Убедись, что находишься в корне репозитория DUIt, и посмотри, не осталось ли незакоммиченных правок на домашнем ПК:
+bash
+git status
+git branch -a
+
+
+2. Сохранение локальных изменений (если есть)
+
+Если на домашнем ПК есть нужные незакоммиченные файлы, сохрани их во временный карман (stash) или закоммить, чтобы pull не ругался на перезапись:
+bash
+# Вариант А: временно спрятать локальные правки (потом можно вернуть)
+git stash push -m "home-wip"
+
+# Вариант Б: если локальные правки не нужны и нужно жестко взять версию с GitHub
+# git reset --hard HEAD
+
+
+3. Подтягивание свежей версии с GitHub
+
+Скачай историю изменений и обнови ветку (обычно main или master — подставь свою, которую показал git branch):
+bash
+git fetch origin
+git pull --rebase origin main
+
+
+4. Проверка актуальности файлов
+
+Убедись, что последний коммит с рабочим экспортом DGUS II на месте и решение чисто собирается:
+bash
+git log -n 3 --oneline
+dotnet build DUIt.slnx
+
+
+5. Копирование/подготовка файлов проекта (если часть лежит вне репо)
+
+• Если свежий код или фикс DwinExporter.cs был скопирован вручную (например, с флешки или из чата поверх рабочей папки), проверь через git diff, что заменились только нужные участки, и сразу зафиксируй состояние:
+bash
+git add .
+git commit -m "Sync working DGUS II exporter before RZA 480x480 build"
+git push origin main
+
+dotnet build DUIt.slnx
+
+
+Если последний фикс остался в origin/feature/dwin-full-support, влей его в main (или переключись на ту ветку):powershell
+
+git merge origin/feature/dwin-full-support
+dotnet build DUIt.slnx
+
+
+Теперь подтяни его в локальный main и собери решение:
+git pull origin main
+dotnet build DUIt.slnx
+
+
+1. Проверяем актуальные команды CLI и параметры
+dotnet run --project cli/DUIt.Cli/DUIt.Cli.csproj -- --help
+
+
+2. Конвертация меню «МЕЧТА_РЗА» в DWIN DGUS II (480×480)
+
+
+1. Сборка готового проекта «МЕЧТА РЗА» (480×480)
+
+Запусти из корня C:\Projects\DUIt: 
+
+dotnet run --project cli/DUIt.Cli/DUIt.Cli.csproj -- export-dwin config\dwin_rza_480.json registers.yaml out_mechta_rza\DWIN_SET 480 480
+
+2. Что проверить в выходной папке out_mechta_rza
+
+Get-ChildItem out_mechta_rza -Recurse

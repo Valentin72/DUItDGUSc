@@ -1,0 +1,33 @@
+
+3. Дополнение registers.yaml для устранения предупреждений [WARN]
+
+Чтобы в dwin_native_480.json, dwin_rza_480.json и dwin_demo_480.json все управляющие кнопки и уставки имели реальные Modbus/VP-адреса (и работали по RS-485, а не падали в локальный 0xF000+), добавьте в конец registers.yaml блок недостающих RW-тегов:
+
+
+  - tag: OutputOn
+    addr: 0x0024
+    type: bool
+    access: RW
+    desc: Включение выхода (алиас PsuEnabled для DWIN)
+
+  - tag: OutRangeIdx
+    addr: 0x0025
+    type: uint16
+    access: RW
+    desc: Индекс диапазона выхода (0..5)
+
+  - tag: SetVoltage
+    addr: 0x0026
+    type: float32
+    access: RW
+    unit: В
+    dwinScale: 100
+    desc: Уставка выходного напряжения (алиас для DWIN)
+
+  - tag: SetFrequency
+    addr: 0x0028
+    type: float32
+    access: RW
+    unit: Гц
+    dwinScale: 100
+    desc: Уставка выходной частоты

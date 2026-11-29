@@ -1,0 +1,291 @@
+{
+  "ScreenHeight": 480,
+  "ScreenWidth": 480,
+  "InitialNodeId": "dwin.home",
+  "DeviceName": "МЕЧТА РЗА (NATIVE 480)",
+  "Nodes": [
+    {
+      "Id": "dwin.home",
+      "Title": "МЕЧТА РЗА — СТАРТ",
+      "SoftKeys": {
+        "Tab1": {
+          "Style": "Active",
+          "NavigateTo": "dwin.home",
+          "Label": "СТАРТ"
+        },
+        "Tab3": {
+          "Label": "УСТАВКИ",
+          "NavigateTo": "dwin.set"
+        },
+        "Tab4": {
+          "Label": "ШКАЛЫ",
+          "NavigateTo": "dwin.gauges"
+        },
+        "Tab2": {
+          "Label": "СЧЕТЧИКИ",
+          "NavigateTo": "dwin.counters"
+        }
+      },
+      "Layout": {
+        "Rows": 2,
+        "Mode": "Grid",
+        "Columns": 1,
+        "Widgets": [
+          {
+            "ColSpan": 1,
+            "Row": 0,
+            "Col": 0,
+            "Parameters": {
+              "Path": "РА_ЛОГО.jpg"
+            },
+            "RowSpan": 1,
+            "WidgetType": "Basic.Image"
+          },
+          {
+            "ColSpan": 1,
+            "Row": 1,
+            "Col": 0,
+            "Parameters": {
+              "Var": "OutputOn",
+              "States": "ГОТОВ К РАБОТЕ, ВЫХОД ВКЛЮЧЕН, АВАРИЯ ЗАЩИТЫ"
+            },
+            "RowSpan": 1,
+            "WidgetType": "Basic.IconVar"
+          }
+        ]
+      }
+    },
+    {
+      "Id": "dwin.counters",
+      "Layout": {
+        "Rows": 3,
+        "Mode": "Grid",
+        "Columns": 1,
+        "Widgets": [
+          {
+            "ColSpan": 1,
+            "Row": 0,
+            "Col": 0,
+            "Parameters": {
+              "FracDigits": "2",
+              "Var": "Voltage",
+              "DigitHeight": "44",
+              "IntDigits": "3"
+            },
+            "RowSpan": 1,
+            "WidgetType": "Basic.ArtisticVar"
+          },
+          {
+            "ColSpan": 1,
+            "Row": 1,
+            "Col": 0,
+            "Parameters": {
+              "FracDigits": "3",
+              "Var": "Current",
+              "DigitHeight": "44",
+              "IntDigits": "3"
+            },
+            "RowSpan": 1,
+            "WidgetType": "Basic.ArtisticVar"
+          },
+          {
+            "ColSpan": 1,
+            "Row": 2,
+            "Col": 0,
+            "Parameters": {
+              "Var": "OutputOn",
+              "States": "ВЫХОД ОТКЛЮЧЕН, ВЫХОД ПОД НАПРЯЖЕНИЕМ"
+            },
+            "RowSpan": 1,
+            "WidgetType": "Basic.IconVar"
+          }
+        ]
+      },
+      "Title": "ЦИФРОВЫЕ СЧЕТЧИКИ",
+      "SoftKeys": {
+        "L2": {
+          "Action": "SetTag",
+          "Label": "100 В",
+          "Param": "OutRangeIdx=2"
+        },
+        "R1": {
+          "Style": "Accent",
+          "Action": "SetTag",
+          "Label": "ПУСК",
+          "Param": "OutputOn=1"
+        },
+        "Tab2": {
+          "Style": "Active",
+          "NavigateTo": "dwin.counters",
+          "Label": "СЧЕТЧИКИ"
+        },
+        "R2": {
+          "Action": "SetTag",
+          "Label": "СТОП",
+          "Param": "OutputOn=0"
+        },
+        "Tab4": {
+          "Label": "ШКАЛЫ",
+          "NavigateTo": "dwin.gauges"
+        },
+        "L1": {
+          "Action": "SetTag",
+          "Label": "10 В",
+          "Param": "OutRangeIdx=0"
+        },
+        "Tab3": {
+          "Label": "УСТАВКИ",
+          "NavigateTo": "dwin.set"
+        },
+        "L3": {
+          "Action": "SetTag",
+          "Label": "300 В",
+          "Param": "OutRangeIdx=4"
+        },
+        "Tab1": {
+          "Label": "СТАРТ",
+          "NavigateTo": "dwin.home"
+        }
+      },
+      "ParentNodeId": "dwin.home"
+    },
+    {
+      "Id": "dwin.set",
+      "Layout": {
+        "Rows": 3,
+        "Mode": "Grid",
+        "Columns": 1,
+        "Widgets": [
+          {
+            "ColSpan": 1,
+            "Row": 0,
+            "Col": 0,
+            "Parameters": {
+              "Var": "SetVoltage",
+              "Label": "Напряжение",
+              "Max": "300",
+              "Min": "0",
+              "Unit": "В",
+              "Step": "1"
+            },
+            "RowSpan": 1,
+            "WidgetType": "Basic.SpinBox"
+          },
+          {
+            "ColSpan": 1,
+            "Row": 1,
+            "Col": 0,
+            "Parameters": {
+              "Var": "SetFrequency",
+              "Label": "Частота",
+              "Max": "65",
+              "Min": "45",
+              "Unit": "Гц",
+              "Step": "0.1"
+            },
+            "RowSpan": 1,
+            "WidgetType": "Basic.SpinBox"
+          },
+          {
+            "ColSpan": 1,
+            "Row": 2,
+            "Col": 0,
+            "Parameters": {
+              "Var": "Frequency",
+              "Unit": "Гц",
+              "Format": "F2",
+              "Label": "Частота сети"
+            },
+            "RowSpan": 1,
+            "WidgetType": "Basic.TagText"
+          }
+        ]
+      },
+      "Title": "УСТАВКИ (SPINBOX)",
+      "SoftKeys": {
+        "Tab1": {
+          "Label": "СТАРТ",
+          "NavigateTo": "dwin.home"
+        },
+        "R5": {
+          "Label": "НАЗАД",
+          "NavigateTo": "BACK"
+        },
+        "Tab3": {
+          "Style": "Active",
+          "NavigateTo": "dwin.set",
+          "Label": "УСТАВКИ"
+        },
+        "Tab4": {
+          "Label": "ШКАЛЫ",
+          "NavigateTo": "dwin.gauges"
+        },
+        "Tab2": {
+          "Label": "СЧЕТЧИКИ",
+          "NavigateTo": "dwin.counters"
+        }
+      },
+      "ParentNodeId": "dwin.home"
+    },
+    {
+      "Id": "dwin.gauges",
+      "Layout": {
+        "Rows": 2,
+        "Mode": "Grid",
+        "Columns": 1,
+        "Widgets": [
+          {
+            "ColSpan": 1,
+            "Row": 0,
+            "Col": 0,
+            "Parameters": {
+              "Max": "300",
+              "Var": "Voltage",
+              "Unit": "В",
+              "Min": "0",
+              "Warn": "250"
+            },
+            "RowSpan": 1,
+            "WidgetType": "Basic.Gauge"
+          },
+          {
+            "ColSpan": 1,
+            "Row": 1,
+            "Col": 0,
+            "Parameters": {
+              "Label": "Загрузка канала",
+              "Value": "75"
+            },
+            "RowSpan": 1,
+            "WidgetType": "Basic.Progress"
+          }
+        ]
+      },
+      "Title": "ШКАЛЫ И ЗАГРУЗКА",
+      "SoftKeys": {
+        "Tab1": {
+          "Label": "СТАРТ",
+          "NavigateTo": "dwin.home"
+        },
+        "R5": {
+          "Label": "НАЗАД",
+          "NavigateTo": "BACK"
+        },
+        "Tab3": {
+          "Label": "УСТАВКИ",
+          "NavigateTo": "dwin.set"
+        },
+        "Tab4": {
+          "Style": "Active",
+          "NavigateTo": "dwin.gauges",
+          "Label": "ШКАЛЫ"
+        },
+        "Tab2": {
+          "Label": "СЧЕТЧИКИ",
+          "NavigateTo": "dwin.counters"
+        }
+      },
+      "ParentNodeId": "dwin.home"
+    }
+  ]
+}

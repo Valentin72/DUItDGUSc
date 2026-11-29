@@ -1,0 +1,7 @@
+{
+  "Mode": "ModbusTCP",
+  "Endpoint": "127.0.0.1:1502",
+  "SlaveId": 1,
+  "SwapFloatWords": false,
+  "AutoConnect": false
+}

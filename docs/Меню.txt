@@ -1,0 +1,40 @@
+# Device: МЕЧТА РЗА | Header: U сети = {RefVoltageUout:F0} В
+
+РУЧНОЕ УПРАВЛЕНИЕ | 1x1 | Basic.Image(Path=РА_ЛОГО.jpg)
+  [Tab1] РУЧНОЕ\nУПРАВЛЕНИЕ | 4x4 | Basic.TagText(Label=Выбранный режим;Var=OutWaveMode;States=Переменный (~),Выпрямленный (=),Сглаженный;Row=0;Col=0), Basic.TagText(Label=Выбранный источник;Var=OutputType;States=Источник 3 (10А),Источник 3 (200А),Источник 3 (U),Источник 2,Без развязки;Row=1;Col=0), Basic.TagText(Label=Частота сети;Var=Frequency;Format=F2;Unit=Гц;Row=2;Col=0), Basic.TagText(Label=Коэф. пульсаций;Var=RipplePct;Format=F1;Unit=%;Row=3;Col=0), Multimeter.Single(Mode=Voltage;Decimals=2;Row=0;Col=1;RowSpan=2;ColSpan=2), Multimeter.Single(Mode=Current;Decimals=3;Row=2;Col=1;RowSpan=2;ColSpan=2), Basic.TagText(Label=Активная мощность P;Var=PowerP;Format=F1;Unit=Вт;Row=0;Col=3), Basic.TagText(Label=Реактивная мощность Q;Var=PowerQ;Format=F1;Unit=вар;Row=1;Col=3), Basic.TagText(Label=Коэф. мощности cos φ;Var=CosPhi;Format=F2;Row=2;Col=3), Basic.TagText(Label=Время срабатывания;Var=TripTimeMs;Format=F1;Unit=мс;Row=3;Col=3)
+    * [L1] Режим:\n{OutWaveMode:переменный/выпрямленный/сглаженный} | Action=CycleTag:OutWaveMode:3
+    * [L2] Диапазон:\n{OutRangeIdx:10В/50В/100В/200В/300В} | Action=CycleTag:OutRangeIdx:5
+    * [L3] Метод измерения:\n{MeasAlgo:RMS/Осн. Гармоника/Средневыпр.(СРВП)/СРВП*1,11/Амплитудн.(АМПЛ)/АМПЛ*0,707} | Action=CycleTag:MeasAlgo:6
+    * [L4] Аналоговые измерители:\n{AnalogInMode:пост. или перем. Uизм/перем. ток Iизм/токовые клещи/петля Роговского} | Action=CycleTag:AnalogInMode:4
+    * [R1] Секундомер ПУСК:\n{TimerStartSrc:К1/К2/источник/по изм. скачком} | Action=CycleTag:TimerStartSrc:4
+    * [R2] Секундомер ОСТАНОВ:\n{TimerStopSrc:К1/К2/Uизм/по обрыву тока} | Action=CycleTag:TimerStopSrc:4
+    * [R3] Секундомер ДЛИТЕЛЬНОСТЬ:\n{TimerDurMode:К1/К2/К1-К2/Выкл} | Action=CycleTag:TimerDurMode:4
+    * [R4] Секундомер ДРЕБЕЗГ:\n{DebounceMode:Вкл/Выкл}\nТ = 3.0 мс | Action=ToggleTag:DebounceMode
+    [L5] Доп. настройки\n(Трансф/Фикс/СБ) ⬇ | 4x4 | Basic.TagText(Label=Выбранный режим;Var=OutWaveMode;States=Переменный (~),Выпрямленный (=),Сглаженный;Row=0;Col=0), Basic.TagText(Label=Выбранный источник;Var=OutputType;States=Источник 3 (10А),Источник 3 (200А),Источник 3 (U),Источник 2,Без развязки;Row=1;Col=0), Basic.TagText(Label=Частота сети;Var=Frequency;Format=F2;Unit=Гц;Row=2;Col=0), Basic.TagText(Label=Коэф. пульсаций;Var=RipplePct;Format=F1;Unit=%;Row=3;Col=0), Multimeter.Single(Mode=Voltage;Decimals=2;Row=0;Col=1;RowSpan=2;ColSpan=2), Multimeter.Single(Mode=Current;Decimals=3;Row=2;Col=1;RowSpan=2;ColSpan=2), Basic.TagText(Label=Активная мощность P;Var=PowerP;Format=F1;Unit=Вт;Row=0;Col=3), Basic.TagText(Label=Реактивная мощность Q;Var=PowerQ;Format=F1;Unit=вар;Row=1;Col=3), Basic.TagText(Label=Коэф. мощности cos φ;Var=CosPhi;Format=F2;Row=2;Col=3), Basic.TagText(Label=Время срабатывания;Var=TripTimeMs;Format=F1;Unit=мс;Row=3;Col=3)
+      * [Tab1] Доп. трансформатор:\n{ExtTransEn:Выкл/Вкл} | Action=ToggleTag:ExtTransEn
+      * [Tab2] Фиксация:\n{HoldEnabled:Вкл/Выкл} | Action=ToggleTag:HoldEnabled
+      * [Tab3] Внешний пуск:\n{ExtStartEn:Выкл/Вкл} | Action=ToggleTag:ExtStartEn
+      * [Tab4] Режим:\n{PulseMode:Длительный/Импульсный} | Action=ToggleTag:PulseMode
+      * [L5] R балластное:\n{BallastEn:Выкл/Вкл} | Action=ToggleTag:BallastEn
+
+АВТОМАТИЧЕСКИЕ\nПРОВЕРКИ | 2x2 | Cpc.Ramping, Rza.Threshold(Var=Current;Unit=А), Basic.SpinBox(Label=Предел рампы;Var=RampEnd;Min=5;Max=300;Step=5;Unit=В), Basic.SpinBox(Label=Шаг рампы;Var=RampStep;Min=0.1;Max=10;Step=0.1;Unit=В)
+  * [Tab1] РУЧНОЕ\nУПРАВЛЕНИЕ | Nav=Main.1.S2
+  * [L1] АВТОРАМПА\n(Поиск Kв) | Action=ToggleTag:RampEnable | Style=Accent | When=RampEnable==1
+  * [L2] Род тока:\nAC ~ / DC = | Action=CycleAcDc | EnabledWhen=PsuEnabled==false
+  * [L3] Фильтр DC:\n0 / 1000 мкФ | Action=ToggleCapFilter | EnabledWhen=PsuEnabled==false
+  * [R1] ⚡ ПУСК / СТОП | Action=TogglePsu | Style=Active | When=PsuEnabled==true
+  * [R2] ⏺ Записать Kв | Action=LogProtocol | Style=Active
+
+ВАХ | 1x1 | Cpc.VahPro
+  * [Tab1] РУЧНОЕ\nУПРАВЛЕНИЕ | Nav=Main.1.S2
+  * [L1] Старт снятия ВАХ | Action=ToggleTag:VahEnable | Style=Accent | When=VahEnable==1
+  * [R1] ⚡ ПУСК / СТОП | Action=TogglePsu | Style=Active | When=PsuEnabled==true
+  * [R2] ⏺ В протокол | Action=LogProtocol | Style=Active
+
+ОТЧЕТЫ | 1x1 | Protocol.Table
+  * [Tab1] РУЧНОЕ\nУПРАВЛЕНИЕ | Nav=Main.1.S2
+
+ОТДАТЬ УПРАВЛЕНИЕ\nНА ВНЕШНИЙ ПК | 1x2 | Basic.Text(Text=ОТДАТЬ УПРАВЛЕНИЕ НА ВНЕШНИЙ ПК;FontSize=22;Color=#E0E6ED)
+  * [Tab1] РУЧНОЕ\nУПРАВЛЕНИЕ | Nav=Main.1.S2
+  * [L1] Переключить:\nПрибор / Внешний ПК | Action=ToggleTag:RemoteControl | Style=Accent | When=RemoteControl==1
+  * [R1] Сброс аварии / Стоп | Action=SetTag:PsuEnabled=0

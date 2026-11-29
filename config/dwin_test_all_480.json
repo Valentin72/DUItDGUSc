@@ -1,0 +1,107 @@
+{
+  "DeviceName": "ТЕСТ ВСЕХ ВИДЖЕТОВ",
+  "InitialNodeId": "Test.Buttons",
+  "ScreenWidth": 480,
+  "ScreenHeight": 480,
+  "HeaderStatusTemplate": "ТЕСТ DWIN 480x480 | U={Voltage:F1}В f={Frequency:F1}Гц",
+  "Nodes": [
+    {
+      "Id": "Test.Buttons",
+      "ParentNodeId": null,
+      "Title": "1. ТЕСТ ВСЕХ КНОПОК",
+      "SoftKeys": {
+        "L1": { "Label": "ПУСК\n(ВКЛ)", "Style": "Accent", "Action": "SetTag", "Param": "PsuEnabled=1" },
+        "L2": { "Label": "СТОП\n(ВЫКЛ)", "Style": "Default", "Action": "SetTag", "Param": "PsuEnabled=0" },
+        "L3": { "Label": "U = 125 В", "Style": "Default", "Action": "SetTag", "Param": "Voltage=125" },
+        "L4": { "Label": "U = 220 В", "Style": "Default", "Action": "SetTag", "Param": "Voltage=220" },
+        "L5": { "Label": "U = 0 В", "Style": "Default", "Action": "SetTag", "Param": "Voltage=0" },
+        "R1": { "Label": "f = 50 Гц", "Style": "Default", "Action": "SetTag", "Param": "Frequency=50" },
+        "R2": { "Label": "f = 60 Гц", "Style": "Default", "Action": "SetTag", "Param": "Frequency=60" },
+        "R3": { "Label": "I = 5 А", "Style": "Default", "Action": "SetTag", "Param": "Current=5" },
+        "R4": { "Label": "АКТИВ", "Style": "Active", "NavigateTo": "Test.Basic1" },
+        "R5": { "Label": "ДАЛЕЕ ->", "Style": "Default", "NavigateTo": "NEXT" }
+      },
+      "Layout": {
+        "Rows": 3,
+        "Columns": 2,
+        "Widgets": [
+          { "WidgetType": "Basic.Text", "Row": 0, "Col": 0, "RowSpan": 1, "ColSpan": 2, "Parameters": { "Text": "Проверка L1..L5, R1..R5 и Tab1..Tab5" } },
+          { "WidgetType": "Basic.IconVar", "Row": 1, "Col": 0, "RowSpan": 1, "ColSpan": 2, "Parameters": { "Var": "PsuEnabled", "States": "ОТКЛЮЧЕНО,ВКЛЮЧЕНО,АВАРИЯ" } },
+          { "WidgetType": "Basic.TagText", "Row": 2, "Col": 0, "RowSpan": 1, "ColSpan": 1, "Parameters": { "Label": "Напряжение", "Var": "Voltage", "Unit": "В", "Format": "F2" } },
+          { "WidgetType": "Basic.TagText", "Row": 2, "Col": 1, "RowSpan": 1, "ColSpan": 1, "Parameters": { "Label": "Частота", "Var": "Frequency", "Unit": "Гц", "Format": "F2" } }
+        ]
+      }
+    },
+    {
+      "Id": "Test.Basic1",
+      "ParentNodeId": null,
+      "Title": "2. БАЗОВЫЕ: ТАБЛО",
+      "SoftKeys": {
+        "L1": { "Label": "U = 100 В", "Style": "Default", "Action": "SetTag", "Param": "Voltage=100" },
+        "L2": { "Label": "I = 12 А", "Style": "Default", "Action": "SetTag", "Param": "Current=12" },
+        "R5": { "Label": "НАЗАД", "Style": "Default", "NavigateTo": "Test.Buttons" }
+      },
+      "Layout": {
+        "Rows": 3,
+        "Columns": 2,
+        "Widgets": [
+          { "WidgetType": "Basic.ArtisticVar", "Row": 0, "Col": 0, "RowSpan": 1, "ColSpan": 2, "Parameters": { "Var": "Voltage", "IntDigits": "3", "FracDigits": "2" } },
+          { "WidgetType": "Basic.TagText", "Row": 1, "Col": 0, "RowSpan": 1, "ColSpan": 1, "Parameters": { "Label": "Ток канала", "Var": "Current", "Unit": "А", "Format": "F2" } },
+          { "WidgetType": "Basic.TagText", "Row": 1, "Col": 1, "RowSpan": 1, "ColSpan": 1, "Parameters": { "Label": "Частота", "Var": "Frequency", "Unit": "Гц", "Format": "F2" } },
+          { "WidgetType": "Basic.Text", "Row": 2, "Col": 0, "RowSpan": 1, "ColSpan": 2, "Parameters": { "Text": "ArtisticVar + TagText + Text" } }
+        ]
+      }
+    },
+    {
+      "Id": "Test.Basic2",
+      "ParentNodeId": null,
+      "Title": "3. БАЗОВЫЕ: ШКАЛЫ",
+      "SoftKeys": {
+        "L1": { "Label": "СБРОС 0", "Style": "Default", "Action": "SetTag", "Param": "PsuVoltageSet=0" },
+        "R5": { "Label": "НАЗАД", "Style": "Default", "NavigateTo": "Test.Basic1" }
+      },
+      "Layout": {
+        "Rows": 3,
+        "Columns": 2,
+        "Widgets": [
+          { "WidgetType": "Basic.SpinBox", "Row": 0, "Col": 0, "RowSpan": 1, "ColSpan": 1, "Parameters": { "Label": "Уставка U", "Var": "PsuVoltageSet", "Unit": "В", "Max": "250" } },
+          { "WidgetType": "Basic.SpinBox", "Row": 0, "Col": 1, "RowSpan": 1, "ColSpan": 1, "Parameters": { "Label": "Огр. I", "Var": "PsuCurrentLimit", "Unit": "А", "Max": "50" } },
+          { "WidgetType": "Basic.Progress", "Row": 1, "Col": 0, "RowSpan": 1, "ColSpan": 2, "Parameters": { "Label": "Прогресс теста", "Var": "TestProgress", "Max": "100" } },
+          { "WidgetType": "Basic.Gauge", "Row": 2, "Col": 0, "RowSpan": 1, "ColSpan": 2, "Parameters": { "Var": "Voltage", "Unit": "В", "Max": "250" } }
+        ]
+      }
+    },
+    {
+      "Id": "Test.Complex1",
+      "ParentNodeId": null,
+      "Title": "4. СЛОЖНЫЙ: ИСТОЧНИК",
+      "SoftKeys": {
+        "L1": { "Label": "ВЫХ ВКЛ", "Style": "Accent", "Action": "SetTag", "Param": "PsuEnabled=1" },
+        "L2": { "Label": "ВЫХ СТОП", "Style": "Default", "Action": "SetTag", "Param": "PsuEnabled=0" }
+      },
+      "Layout": {
+        "Rows": 1,
+        "Columns": 1,
+        "Widgets": [
+          { "WidgetType": "Power.Supply", "Row": 0, "Col": 0, "RowSpan": 1, "ColSpan": 1, "Parameters": {} }
+        ]
+      }
+    },
+    {
+      "Id": "Test.Complex2",
+      "ParentNodeId": null,
+      "Title": "5. СЛОЖНЫЙ: РЕЛЕ",
+      "SoftKeys": {
+        "L1": { "Label": "НОРМА", "Style": "Accent", "Action": "SetTag", "Param": "RelayContactState=1" },
+        "L2": { "Label": "СБРОС", "Style": "Default", "Action": "SetTag", "Param": "RelayContactState=0" }
+      },
+      "Layout": {
+        "Rows": 1,
+        "Columns": 1,
+        "Widgets": [
+          { "WidgetType": "Relay.Tester", "Row": 0, "Col": 0, "RowSpan": 1, "ColSpan": 1, "Parameters": {} }
+        ]
+      }
+    }
+  ]
+}

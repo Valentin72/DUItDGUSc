@@ -1,0 +1,18 @@
+initial: Main.1
+nodes:
+  - id: Main.1
+    title: "ДЕМО КОМПОЗИТНОГО ВИДЖЕТА"
+    grid: 2x2
+    widgets:
+      - type: Composite.RzaChannelGauge
+        cell:
+          - 0
+          - 0
+        params:
+          var_meas: Current
+          unit: "А"
+          max: "20"
+          warn: "16"
+          label: "Уставка Iсраб (А)"
+    keys:
+      R2: { label: "ПУСК / СТОП", action: TogglePsu, style: Active, activeWhen: "PsuEnabled==true" }

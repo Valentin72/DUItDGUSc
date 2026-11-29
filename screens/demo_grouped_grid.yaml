@@ -1,0 +1,130 @@
+title: "Grouped Grid Demo"
+startNode: Grid.Main
+nodes:
+  - id: Grid.Main
+    title: "СЕТКА С КНОПКАМИ И ЦВЕТНЫМИ ГРУППАМИ"
+    grid: 4x4
+    widgets:
+      - type: Basic.GroupBox
+        cell:
+          - 0
+          - 0
+        span:
+          - 1
+          - 4
+        params: { Label: "СИЛОВОЙ ВЫХОД", Color: "#005A9E" }
+      - type: Basic.ArtisticVar
+        cell:
+          - 0
+          - 0
+        span:
+          - 1
+          - 2
+        params: { Label: "Напряжение U", Var: Voltage, Unit: "В", IntDigits: "3" }
+      - type: Basic.Button
+        cell:
+          - 0
+          - 2
+        params: { Label: "ПУСК", Style: "Accent", Action: "SetTag", Param: "PsuEnabled=1" }
+      - type: Basic.Button
+        cell:
+          - 0
+          - 3
+        params: { Label: "СТОП", Style: "Danger", Action: "SetTag", Param: "PsuEnabled=0" }
+
+      - type: Basic.GroupBox
+        cell:
+          - 1
+          - 0
+        span:
+          - 1
+          - 4
+        params: { Label: "УСТАВКИ И РЕЛЕ", Color: "#E11D48" }
+      - type: Basic.SpinBox
+        cell:
+          - 1
+          - 0
+        span:
+          - 1
+          - 2
+        params: { Label: "Уставка U", Var: PsuVoltageSet, Unit: "В", Step: "5", Min: "0", Max: "300" }
+      - type: Basic.IconVar
+        cell:
+          - 1
+          - 2
+        params: { Label: "Контакт", Var: RelayContactState }
+      - type: Basic.Button
+        cell:
+          - 1
+          - 3
+        params: { Label: "ТЕСТ РЕЛЕ", Style: "Active", Action: "RelayStartTrip" }
+
+      - type: Basic.GroupBox
+        cell:
+          - 2
+          - 0
+        span:
+          - 2
+          - 4
+        params: { Label: "ТЕЛЕМЕТРИЯ СЕТИ И НАВИГАЦИЯ", Color: "#15803D" }
+      - type: Basic.TagText
+        cell:
+          - 2
+          - 0
+        span:
+          - 2
+          - 1
+        params: { Label: "Ток I", Var: Current, Unit: "А" }
+      - type: Basic.TagText
+        cell:
+          - 2
+          - 1
+        span:
+          - 2
+          - 1
+        params: { Label: "Частота f", Var: Frequency, Unit: "Гц" }
+      - type: Basic.TagText
+        cell:
+          - 2
+          - 2
+        span:
+          - 2
+          - 1
+        params: { Label: "Угол φ", Var: PhaseAngle, Unit: "°" }
+      - type: Basic.Button
+        cell:
+          - 2
+          - 3
+        span:
+          - 2
+          - 1
+        params: { Label: "ОСЦ ▶", Style: "Accent", Nav: "Grid.Scope" }
+    keys:
+      Tab1: { label: "1. ПАНЕЛЬ", nav: Grid.Main, style: Active }
+      Tab2: { label: "2. ОСЦ / ШКАЛА", nav: Grid.Scope }
+
+  - id: Grid.Scope
+    title: "ОСЦИЛЛОГРАФ И НАГРУЗКА"
+    parent: Grid.Main
+    grid: 2x2
+    widgets:
+      - type: Oscilloscope.Waveform
+        cell:
+          - 0
+          - 0
+        span:
+          - 1
+          - 2
+      - type: Basic.Gauge
+        cell:
+          - 1
+          - 0
+        params: { Label: "Нагрузка", Var: Current, Unit: "А" }
+      - type: Basic.Button
+        cell:
+          - 1
+          - 1
+        params: { Label: "◀ НАЗАД НА ПАНЕЛЬ", Style: "Active", Nav: "BACK" }
+    keys:
+      Tab1: { label: "1. ПАНЕЛЬ", nav: Grid.Main }
+      Tab2: { label: "2. ОСЦ / ШКАЛА", nav: Grid.Scope, style: Active }

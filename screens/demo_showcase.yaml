@@ -1,0 +1,91 @@
+title: "UISeeker DWIN Demo"
+startNode: Demo.Dashboard
+nodes:
+  - id: Demo.Dashboard
+    title: "ДЕМО: ИЗМЕРИТЕЛЬНЫЙ СТЕНД И ИНДИКАЦИЯ"
+    grid: 2x2
+    widgets:
+      - type: Multimeter.MainLcd
+        cell: [0, 0]
+        params: { Var: Voltage }
+      - type: Rza.PowerTopology
+        cell: [0, 1]
+      - type: PowerSupply.Control
+        cell: [1, 0]
+      - type: Cpc.Phasor
+        cell: [1, 1]
+        params: { VarU: Voltage, VarI: Current, VarPhi: PhaseAngle }
+    keys:
+      L1: { label: "ПУСК\nВЫХОДА", action: ToggleMode, style: Accent }
+      L2: { label: "СТОП\nВЫХОДА", action: ToggleMode, style: Danger }
+      L3: { label: "Сброс\nаварий", action: LogProtocol }
+      R1: { label: "Осциллограф\nи Гармоники", nav: Demo.Scope, style: Active }
+      R2: { label: "Мнемосхема\nРЗА (SVG)", nav: Demo.Mimic, style: Active }
+      R3: { label: "Уставки и\nПрофили", nav: Demo.Settings, style: Active }
+      Tab1: { label: "1. СТЕНД", nav: Demo.Dashboard, activeWhen: "Node==Demo.Dashboard" }
+      Tab2: { label: "2. ОСЦ / СПЕКТР", nav: Demo.Scope, activeWhen: "Node==Demo.Scope" }
+      Tab3: { label: "3. СХЕМА РЗА", nav: Demo.Mimic, activeWhen: "Node==Demo.Mimic" }
+      Tab4: { label: "4. НАСТРОЙКИ", nav: Demo.Settings, activeWhen: "Node==Demo.Settings" }
+
+  - id: Demo.Scope
+    title: "ДЕМО: ОСЦИЛЛОГРАФ U(t) И ГАРМОНИЧЕСКИЙ СПЕКТР"
+    parent: Demo.Dashboard
+    grid: 2x1
+    widgets:
+      - type: Oscilloscope.Waveform
+        cell: [0, 0]
+      - type: Analyzer.HarmonicsBar
+        cell: [1, 0]
+    keys:
+      L1: { label: "Развёртка:\n20 мс/дел", action: CycleRange }
+      L2: { label: "Автошкала\nY", action: ToggleMode, style: Active }
+      R5: { label: "◀ Назад", nav: BACK, style: Active }
+      Tab1: { label: "1. СТЕНД", nav: Demo.Dashboard, activeWhen: "Node==Demo.Dashboard" }
+      Tab2: { label: "2. ОСЦ / СПЕКТР", nav: Demo.Scope, activeWhen: "Node==Demo.Scope" }
+      Tab3: { label: "3. СХЕМА РЗА", nav: Demo.Mimic, activeWhen: "Node==Demo.Mimic" }
+      Tab4: { label: "4. НАСТРОЙКИ", nav: Demo.Settings, activeWhen: "Node==Demo.Settings" }
+
+  - id: Demo.Mimic
+    title: "ДЕМО: ВЕКТОРНАЯ МНЕМОСХЕМА (SVG) И ТЕСТ РЕЛЕ"
+    parent: Demo.Dashboard
+    grid: 2x2
+    widgets:
+      - type: Basic.Svg
+        cell: [0, 0]
+        params:
+          Stroke: "#0F172A"
+          PathData: "M 10 70 L 55 70 M 80 42 A 28 28 0 1 1 79.9 42 Z M 112 42 A 28 28 0 1 1 111.9 42 Z M 140 70 L 205 70"
+      - type: Basic.Svg
+        cell: [0, 1]
+        params:
+          Stroke: "#0F172A"
+          PathData: "M 0 70 L 50 70 M 50 70 L 115 38 M 120 70 L 180 70 M 46 66 L 54 66 L 54 74 L 46 74 Z M 116 66 L 124 66 L 124 74 L 116 74 Z"
+      - type: Rza.Threshold
+        cell: [1, 0]
+      - type: Retom.TimerMatrix
+        cell: [1, 1]
+    keys:
+      L1: { label: "Автотест\nсрабатывания", action: ToggleMode, style: Accent }
+      R5: { label: "◀ Назад", nav: BACK, style: Active }
+      Tab1: { label: "1. СТЕНД", nav: Demo.Dashboard, activeWhen: "Node==Demo.Dashboard" }
+      Tab2: { label: "2. ОСЦ / СПЕКТР", nav: Demo.Scope, activeWhen: "Node==Demo.Scope" }
+      Tab3: { label: "3. СХЕМА РЗА", nav: Demo.Mimic, activeWhen: "Node==Demo.Mimic" }
+      Tab4: { label: "4. НАСТРОЙКИ", nav: Demo.Settings, activeWhen: "Node==Demo.Settings" }
+
+  - id: Demo.Settings
+    title: "ДЕМО: ПРОФИЛИ, MODBUS И ТЕПЛОВОЙ КОНТРОЛЬ"
+    parent: Demo.Dashboard
+    grid: 1x2
+    widgets:
+      - type: Settings.Form
+        cell: [0, 0]
+      - type: Basic.Gauge
+        cell: [0, 1]
+        params: { Var: Voltage, Max: "100", Warn: "75", Unit: "°C" }
+    keys:
+      L1: { label: "Сохранить\nпрофиль", action: LogProtocol, style: Accent }
+      R5: { label: "◀ Назад", nav: BACK, style: Active }
+      Tab1: { label: "1. СТЕНД", nav: Demo.Dashboard, activeWhen: "Node==Demo.Dashboard" }
+      Tab2: { label: "2. ОСЦ / СПЕКТР", nav: Demo.Scope, activeWhen: "Node==Demo.Scope" }
+      Tab3: { label: "3. СХЕМА РЗА", nav: Demo.Mimic, activeWhen: "Node==Demo.Mimic" }
+      Tab4: { label: "4. НАСТРОЙКИ", nav: Demo.Settings, activeWhen: "Node==Demo.Settings" }

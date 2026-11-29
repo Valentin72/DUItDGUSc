@@ -1,0 +1,62 @@
+title: "Poly Zones Demo"
+startNode: Poly.Main
+nodes:
+  - id: Poly.Main
+    title: "ФИГУРНЫЕ ЗОНЫ (ТЕТРИС-КЛАСТЕРЫ)"
+    grid: 3x4
+    widgets:
+      - type: Basic.TagText
+        cell:
+          - 0
+          - 0
+        params: { Label: "Сеть U", Var: Voltage, Unit: "В" }
+
+      - type: Basic.Button
+        cell:
+          - 1
+          - 0
+        params: { Label: "ПУСК", Style: "Accent", Action: "SetTag", Param: "PsuEnabled=1", Zone: "Orange", ZoneColor: "#EA580C" }
+      - type: Basic.ArtisticVar
+        cell:
+          - 0
+          - 1
+        span:
+          - 3
+          - 1
+        params: { Label: "Выход U", Var: Voltage, Unit: "В", IntDigits: "3", Zone: "Orange", ZoneColor: "#EA580C" }
+
+      - type: Basic.TagText
+        cell:
+          - 2
+          - 0
+        params: { Label: "Частота", Var: Frequency, Unit: "Гц" }
+
+      - type: Basic.SpinBox
+        cell:
+          - 0
+          - 2
+        span:
+          - 1
+          - 2
+        params: { Label: "Уставка U", Var: PsuVoltageSet, Unit: "В", Step: "5", Min: "0", Max: "300", Zone: "Green", ZoneColor: "#16A34A" }
+      - type: Basic.Button
+        cell:
+          - 1
+          - 2
+        span:
+          - 2
+          - 1
+        params: { Label: "ТЕСТ РЕЛЕ", Style: "Active", Action: "RelayStartTrip", Zone: "Green", ZoneColor: "#16A34A" }
+
+      - type: Basic.IconVar
+        cell:
+          - 1
+          - 3
+        params: { Label: "Контакт", Var: RelayContactState }
+      - type: Basic.TagText
+        cell:
+          - 2
+          - 3
+        params: { Label: "Ток I", Var: Current, Unit: "А" }
+    keys:
+      Tab1: { label: "1. ФИГУРНЫЕ ЗОНЫ", nav: Poly.Main, style: Active }

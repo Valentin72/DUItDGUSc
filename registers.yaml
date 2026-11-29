@@ -1,0 +1,115 @@
+version: 1
+registers:
+  - tag: Voltage
+    addr: 0x1000
+    kind: input
+    type: float32
+    access: R
+    unit: "V"
+    desc: "Input Voltage (True RMS)"
+
+  - tag: Current
+    addr: 0x1002
+    kind: input
+    type: float32
+    access: R
+    unit: "A"
+    desc: "Load Current (True RMS)"
+
+  - tag: Resistance
+    addr: 0x1004
+    kind: input
+    type: float32
+    access: R
+    unit: "Ohm"
+    desc: "Measured Circuit Resistance"
+
+  - tag: Frequency
+    addr: 0x1006
+    kind: input
+    type: float32
+    access: R
+    unit: "Hz"
+    desc: "Mains Frequency"
+
+  - tag: NetState
+    addr: 0x1008
+    kind: input
+    type: uint16
+    access: R
+    desc: "Mains Status (0=OK, 1=Undervoltage, 2=Overvoltage, 3=Open)"
+
+  - tag: AmpRange
+    addr: 0x100A
+    kind: input
+    type: uint16
+    access: R
+    desc: "Ammeter Range (0=Auto 20A, 1=Fine 2A, 2=Overload)"
+
+  - tag: OhmStatus
+    addr: 0x100C
+    kind: input
+    type: uint16
+    access: R
+    desc: "Continuity Status (0=Short, 1=Normal, 2=Open)"
+
+  - tag: UmaxLimit
+    addr: 0x2000
+    kind: holding
+    type: float32
+    access: RW
+    unit: "V"
+    desc: "Overvoltage Threshold Umax"
+
+  - tag: ImaxLimit
+    addr: 0x2002
+    kind: holding
+    type: float32
+    access: RW
+    unit: "A"
+    desc: "Overcurrent Threshold Imax"
+
+  - tag: BaudRateIdx
+    addr: 0x2004
+    kind: holding
+    type: uint16
+    access: RW
+    desc: "UART Baud Rate Index (0=9600, 1=38400, 2=115200)"
+
+  - tag: Backlight
+    addr: 0x2006
+    kind: holding
+    type: uint16
+    access: RW
+    unit: "%"
+    desc: "DWIN Display Backlight Brightness"
+
+  - tag: PsuVoltageSet
+    addr: 0x2008
+    kind: holding
+    type: float32
+    access: RW
+    unit: "V"
+    desc: "Target Voltage Setpoint"
+
+  - tag: PsuCurrentLimit
+    addr: 0x200A
+    kind: holding
+    type: float32
+    access: RW
+    unit: "A"
+    desc: "Target Current Limit"
+
+  - tag: PsuEnabled
+    addr: 0x0001
+    kind: coil
+    type: bool
+    access: RW
+    desc: "Output Enable / Disable"
+
+  - tag: ModbusSlaveId
+    addr: 0x2010
+    kind: holding
+    type: uint16
+    access: RW
+    desc: "Modbus RTU Slave ID (1..247)"

@@ -1,0 +1,188 @@
+{
+  "screenWidth": 480,
+  "Nodes": [
+    {
+      "softKeys": {
+        "Tab1": {
+          "Label": "ГЛАВНАЯ",
+          "navigateTo": "dwin.home",
+          "Style": "Active"
+        },
+        "Tab3": {
+          "Label": "УСТАВКИ",
+          "navigateTo": "dwin.ctrl"
+        },
+        "Tab2": {
+          "Label": "ИЗМЕРЕНИЯ",
+          "navigateTo": "dwin.meas"
+        }
+      },
+      "Id": "dwin.home",
+      "Title": "СТАРТОВОЕ МЕНЮ",
+      "Layout": {
+        "Mode": "Grid",
+        "Columns": 1,
+        "Rows": 1,
+        "Widgets": [
+          {
+            "rowSpan": 1,
+            "Row": 0,
+            "widgetType": "Basic.Image",
+            "Parameters": {
+              "Path": "РА_ЛОГО.jpg"
+            },
+            "Col": 0,
+            "colSpan": 1
+          }
+        ]
+      }
+    },
+    {
+      "softKeys": {
+        "R1": {
+          "Label": "ПУСК",
+          "Action": "SetTag",
+          "Style": "Accent",
+          "Param": "OutputOn=1"
+        },
+        "Tab1": {
+          "Label": "ГЛАВНАЯ",
+          "navigateTo": "dwin.home"
+        },
+        "Tab3": {
+          "Label": "УСТАВКИ",
+          "navigateTo": "dwin.ctrl"
+        },
+        "L2": {
+          "Label": "100 В",
+          "Action": "SetTag",
+          "Param": "OutRangeIdx=2"
+        },
+        "R2": {
+          "Label": "СТОП",
+          "Action": "SetTag",
+          "Param": "OutputOn=0"
+        },
+        "Tab2": {
+          "Label": "ИЗМЕРЕНИЯ",
+          "navigateTo": "dwin.meas",
+          "Style": "Active"
+        },
+        "L3": {
+          "Label": "300 В",
+          "Action": "SetTag",
+          "Param": "OutRangeIdx=4"
+        },
+        "L1": {
+          "Label": "10 В",
+          "Action": "SetTag",
+          "Param": "OutRangeIdx=0"
+        }
+      },
+      "Id": "dwin.meas",
+      "Title": "ИЗМЕРЕНИЯ U / I",
+      "parentNodeId": "dwin.home",
+      "Layout": {
+        "Mode": "Grid",
+        "Columns": 2,
+        "Rows": 2,
+        "Widgets": [
+          {
+            "rowSpan": 1,
+            "Row": 0,
+            "widgetType": "Multimeter.Single",
+            "Parameters": {
+              "Decimals": "2",
+              "Mode": "Voltage"
+            },
+            "Col": 0,
+            "colSpan": 2
+          },
+          {
+            "rowSpan": 1,
+            "Row": 1,
+            "widgetType": "Multimeter.Single",
+            "Parameters": {
+              "Decimals": "3",
+              "Mode": "Current"
+            },
+            "Col": 0,
+            "colSpan": 2
+          }
+        ]
+      }
+    },
+    {
+      "softKeys": {
+        "Tab1": {
+          "Label": "ГЛАВНАЯ",
+          "navigateTo": "dwin.home"
+        },
+        "Tab3": {
+          "Label": "УСТАВКИ",
+          "navigateTo": "dwin.ctrl",
+          "Style": "Active"
+        },
+        "R5": {
+          "Label": "НАЗАД",
+          "navigateTo": "BACK"
+        },
+        "Tab2": {
+          "Label": "ИЗМЕРЕНИЯ",
+          "navigateTo": "dwin.meas"
+        }
+      },
+      "Id": "dwin.ctrl",
+      "Title": "УСТАВКИ ВЫХОДА",
+      "parentNodeId": "dwin.home",
+      "Layout": {
+        "Mode": "Grid",
+        "Columns": 1,
+        "Rows": 3,
+        "Widgets": [
+          {
+            "rowSpan": 1,
+            "Row": 0,
+            "widgetType": "Basic.SpinBox",
+            "Parameters": {
+              "Var": "SetVoltage",
+              "Label": "Напряжение",
+              "Unit": "В"
+            },
+            "Col": 0,
+            "colSpan": 1
+          },
+          {
+            "rowSpan": 1,
+            "Row": 1,
+            "widgetType": "Basic.SpinBox",
+            "Parameters": {
+              "Var": "SetFrequency",
+              "Label": "Частота",
+              "Unit": "Гц"
+            },
+            "Col": 0,
+            "colSpan": 1
+          },
+          {
+            "rowSpan": 1,
+            "Row": 2,
+            "widgetType": "Basic.TagText",
+            "Parameters": {
+              "Var": "Frequency",
+              "Label": "Частота сети",
+              "Unit": "Гц",
+              "Format": "F2"
+            },
+            "Col": 0,
+            "colSpan": 1
+          }
+        ]
+      }
+    }
+  ],
+  "screenHeight": 480,
+  "deviceName": "МЕЧТА РЗА 480",
+  "initialNodeId": "dwin.home"
+}
+

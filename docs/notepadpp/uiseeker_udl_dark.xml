@@ -1,0 +1,47 @@
+<NotepadPlus>
+    <UserLang name="UISeeker Menu" ext="uimenu uim" udlVersion="2.1">
+        <Settings>
+            <Global caseIgnored="yes" allowFoldOfComments="no" foldCompact="no" forcePureLC="0" decimalSeparator="0" />
+            <Prefix Keywords1="no" Keywords2="yes" Keywords3="yes" Keywords4="no" Keywords5="no" Keywords6="no" Keywords7="no" Keywords8="no" />
+        </Settings>
+        <KeywordLists>
+            <Keywords name="Comments">00# 01 02 03 04</Keywords>
+            <Keywords name="Numbers, prefix1"></Keywords>
+            <Keywords name="Numbers, prefix2"></Keywords>
+            <Keywords name="Numbers, extras1"></Keywords>
+            <Keywords name="Numbers, extras2"></Keywords>
+            <Keywords name="Numbers, suffix1"></Keywords>
+            <Keywords name="Numbers, suffix2"></Keywords>
+            <Keywords name="Numbers, range"></Keywords>
+            <Keywords name="Operators1">| = : ; , ( )</Keywords>
+            <Keywords name="Operators2"></Keywords>
+            <Keywords name="Folders in code1, open"></Keywords>
+            <Keywords name="Folders in code1, middle"></Keywords>
+            <Keywords name="Folders in code1, close"></Keywords>
+            <Keywords name="Folders in code2, open"></Keywords>
+            <Keywords name="Folders in code2, middle"></Keywords>
+            <Keywords name="Folders in code2, close"></Keywords>
+            <Keywords name="Folders in comment, open"></Keywords>
+            <Keywords name="Folders in comment, middle"></Keywords>
+            <Keywords name="Folders in comment, close"></Keywords>
+            <Keywords name="Keywords1">Action Nav Style When EnabledWhen Confirm</Keywords>
+            <Keywords name="Keywords2">Basic. Multimeter. Poseidon. Cpc. Rza. Oscilloscope. Appa. Protocol. Analyzer. Mimic. RelayTester. Settings. Manual. Vah.</Keywords>
+            <Keywords name="Keywords3">TogglePsu ToggleHold LogProtocol CycleOutputType CycleAcDc CycleSupplyRange CycleBallast ToggleCapFilter CycleEncStep CycleRange CycleDetector CyclePhasePair CycleSlots SetTag ToggleTag SetTerminal RelayStartTrip ToggleTheme</Keywords>
+            <Keywords name="Keywords4">Active Accent true false BACK NEXT PREV</Keywords>
+            <Keywords name="Delimiters">00[ 01 02] 03* 04 05|</Keywords>
+        </KeywordLists>
+        <Styles>
+            <WordsStyle name="DEFAULT" fgColor="E2E8F0" bgColor="0F141A" fontName="Consolas" fontStyle="1" fontSize="11" />
+            <WordsStyle name="COMMENTS" fgColor="64748B" bgColor="0F141A" fontName="Consolas" fontStyle="2" />
+            <WordsStyle name="LINE COMMENTS" fgColor="64748B" bgColor="0F141A" fontName="Consolas" fontStyle="2" />
+            <WordsStyle name="NUMBERS" fgColor="FFD166" bgColor="0F141A" fontName="Consolas" fontStyle="0" />
+            <WordsStyle name="KEYWORDS1" fgColor="38BDF8" bgColor="0F141A" fontName="Consolas" fontStyle="1" />
+            <WordsStyle name="KEYWORDS2" fgColor="00E676" bgColor="0F141A" fontName="Consolas" fontStyle="1" />
+            <WordsStyle name="KEYWORDS3" fgColor="FF8A65" bgColor="0F141A" fontName="Consolas" fontStyle="0" />
+            <WordsStyle name="KEYWORDS4" fgColor="C084FC" bgColor="0F141A" fontName="Consolas" fontStyle="1" />
+            <WordsStyle name="OPERATORS" fgColor="94A3B8" bgColor="0F141A" fontName="Consolas" fontStyle="1" />
+            <WordsStyle name="DELIMITERS1" fgColor="140D00" bgColor="FFB000" fontName="Consolas" fontStyle="1" />
+            <WordsStyle name="DELIMITERS2" fgColor="FFD54F" bgColor="1E293B" fontName="Consolas" fontStyle="0" />
+        </Styles>
+    </UserLang>
+</NotepadPlus>

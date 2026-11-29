@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/cli/">
+    <Project Path="cli/DwinTftBridge/DwinTftBridge.csproj" />
+  </Folder>
+  <Folder Name="/Duit.Core/">
+    <Project Path="Duit.Core/Duit.Core.csproj" />
+  </Folder>
+  <Folder Name="/Duit.Studio/">
+    <Project Path="Duit.Studio/Duit.Studio.csproj" />
+  </Folder>
+</Solution>

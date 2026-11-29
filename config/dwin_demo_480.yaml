@@ -1,0 +1,138 @@
+initialNodeId: dwin.home
+screenWidth: 480
+screenHeight: 480
+deviceName: МЕЧТА РЗА (DWIN 480)
+nodes:
+  - id: dwin.home
+    title: СТАРТОВОЕ МЕНЮ
+    layout:
+      mode: Grid
+      rows: 1
+      columns: 1
+      widgets:
+        - widgetType: Basic.Image
+          row: 0
+          col: 0
+          rowSpan: 1
+          colSpan: 1
+          parameters:
+            Path: РА_ЛОГО.jpg
+    softKeys:
+      Tab1:
+        label: ГЛАВНАЯ
+        style: Active
+        navigateTo: dwin.home
+      Tab2:
+        label: ИЗМЕРЕНИЯ
+        navigateTo: dwin.meas
+      Tab3:
+        label: УСТАВКИ
+        navigateTo: dwin.ctrl
+
+  - id: dwin.meas
+    title: ИЗМЕРЕНИЯ U / I
+    parentNodeId: dwin.home
+    layout:
+      mode: Grid
+      rows: 2
+      columns: 2
+      widgets:
+        - widgetType: Multimeter.Single
+          row: 0
+          col: 0
+          rowSpan: 1
+          colSpan: 2
+          parameters:
+            Mode: Voltage
+            Decimals: "2"
+        - widgetType: Multimeter.Single
+          row: 1
+          col: 0
+          rowSpan: 1
+          colSpan: 2
+          parameters:
+            Mode: Current
+            Decimals: "3"
+    softKeys:
+      L1:
+        label: ДИАПАЗОН 10В
+        action: SetTag
+        param: OutRangeIdx=0
+      L2:
+        label: ДИАПАЗОН 100В
+        action: SetTag
+        param: OutRangeIdx=2
+      L3:
+        label: ДИАПАЗОН 300В
+        action: SetTag
+        param: OutRangeIdx=4
+      R1:
+        label: ПУСК
+        style: Accent
+        action: SetTag
+        param: OutputOn=1
+      R2:
+        label: СТОП
+        action: SetTag
+        param: OutputOn=0
+      Tab1:
+        label: ГЛАВНАЯ
+        navigateTo: dwin.home
+      Tab2:
+        label: ИЗМЕРЕНИЯ
+        style: Active
+        navigateTo: dwin.meas
+      Tab3:
+        label: УСТАВКИ
+        navigateTo: dwin.ctrl
+
+  - id: dwin.ctrl
+    title: УСТАВКИ ВЫХОДА
+    parentNodeId: dwin.home
+    layout:
+      mode: Grid
+      rows: 3
+      columns: 1
+      widgets:
+        - widgetType: Basic.SpinBox
+          row: 0
+          col: 0
+          rowSpan: 1
+          colSpan: 1
+          parameters:
+            Label: Напряжение
+            Var: SetVoltage
+            Unit: В
+        - widgetType: Basic.SpinBox
+          row: 1
+          col: 0
+          rowSpan: 1
+          colSpan: 1
+          parameters:
+            Label: Частота
+            Var: SetFrequency
+            Unit: Гц
+        - widgetType: Basic.TagText
+          row: 2
+          col: 0
+          rowSpan: 1
+          colSpan: 1
+          parameters:
+            Label: Частота сети
+            Var: Frequency
+            Format: F2
+            Unit: Гц
+    softKeys:
+      R5:
+        label: НАЗАД
+        navigateTo: BACK
+      Tab1:
+        label: ГЛАВНАЯ
+        navigateTo: dwin.home
+      Tab2:
+        label: ИЗМЕРЕНИЯ
+        navigateTo: dwin.meas
+      Tab3:
+        label: УСТАВКИ
+        style: Active
+        navigateTo: dwin.ctrl

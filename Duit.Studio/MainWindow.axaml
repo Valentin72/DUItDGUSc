@@ -1,0 +1,148 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="UISeeker.MainWindow"
+        Title="DUIt — Экран прибора [F11: Полный экран | F12: Студия ПК]"
+        Width="1024" Height="600" CanResize="False"
+        Background="{DynamicResource WinBgBrush}" Foreground="{DynamicResource HeaderTitleBrush}"
+        KeyDown="OnWindowKeyDown">
+
+    <Window.Styles>
+        <Style Selector="Button.softkey">
+            <Setter Property="Margin" Value="2"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="VerticalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="TextBlock.TextAlignment" Value="Center"/>
+            <Setter Property="TextBlock.TextWrapping" Value="Wrap"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Background" Value="{DynamicResource KeyBgBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource KeyFgBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource KeyBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Style.Resources>
+                <SolidColorBrush x:Key="ButtonBackground" Color="Transparent"/>
+                <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="Transparent"/>
+                <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="Transparent"/>
+                <SolidColorBrush x:Key="ButtonForeground" Color="{DynamicResource KeyFgColor}"/>
+                <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="{DynamicResource KeyActiveFgColor}"/>
+                <SolidColorBrush x:Key="ButtonForegroundPressed" Color="{DynamicResource KeyAccentFgColor}"/>
+            </Style.Resources>
+        </Style>
+
+        <Style Selector="Button.softkey /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource KeyBgBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource KeyFgBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource KeyBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="4"/>
+        </Style>
+
+        <!-- Активная кнопка -->
+        <Style Selector="Button.softkey.active /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource KeyActiveBgBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource KeyActiveFgBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource KeyActiveBorderBrush}"/>
+        </Style>
+
+        <!-- Наведение мыши или фокус: подсвечиваем только рамку без перекраски фона -->
+        <Style Selector="Button.softkey:pointerover /template/ ContentPresenter, Button.softkey:focus /template/ ContentPresenter, Button.softkey:focus-visible /template/ ContentPresenter, Button.softkey:pressed /template/ ContentPresenter">
+            <Setter Property="BorderBrush" Value="{DynamicResource KeyActiveBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="2"/>
+        </Style>
+
+        <!-- Акцентная кнопка -->
+        <Style Selector="Button.softkey.accent /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource KeyAccentBgBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource KeyAccentFgBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource KeyAccentBorderBrush}"/>
+        </Style>
+
+        <!-- Режим конструктора [F12] -->
+        <Style Selector="Button.softkey.design /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource KeyDesignBgBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource KeyDesignFgBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource KeyDesignBorderBrush}"/>
+        </Style>
+
+        <!-- Заблокированная кнопка -->
+        <Style Selector="Button.softkey:disabled /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource KeyBgBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource KeyFgBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource KeyBorderBrush}"/>
+            <Setter Property="Opacity" Value="0.45"/>
+        </Style>
+    </Window.Styles>
+
+	 <Grid x:Name="RootShellGrid" ColumnDefinitions="140,*,140" RowDefinitions="0,*,52">
+        <!-- Верхняя инженерная шапка в 2 строки -->
+        <Border Grid.Row="0" Grid.ColumnSpan="3" IsVisible="False" Background="{DynamicResource HeaderBgBrush}" BorderBrush="{DynamicResource HeaderBorderBrush}" BorderThickness="0,0,0,1" Padding="10,3">
+            <StackPanel Spacing="3" VerticalAlignment="Center">
+                <DockPanel>
+                    <TextBlock x:Name="TxtClock" DockPanel.Dock="Right" Text="12:00:00" FontFamily="Consolas" Foreground="{DynamicResource HeaderTitleBrush}" VerticalAlignment="Center"/>
+                    <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                        <TextBlock x:Name="TxtDeviceName" Text="DUItDGUSc" FontWeight="Bold" Foreground="{DynamicResource HeaderLogoBrush}"/>
+                        <TextBlock x:Name="TxtNodeTitle" Text="ЗАГРУЗКА..." Foreground="{DynamicResource HeaderTitleBrush}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+                </DockPanel>
+                <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                    <ComboBox x:Name="CbProfiles" Width="145" FontSize="11" Padding="6,1" ToolTip.Tip="Выбор профиля меню из папки profiles/"/>
+                    <Button x:Name="BtnTheme" Content="ТЕМА: APPA" FontSize="11" Padding="7,2" Click="OnToggleThemeClick"/>
+                    <Button x:Name="BtnToggleEditor" Content="КОНСТРУКТОР [F12]" FontSize="11" Padding="7,2" Click="OnToggleEditorClick"/>
+                    <Button x:Name="BtnHwStrip" Content="ПУЛЬТ" FontSize="11" Padding="7,2" Click="OnToggleHwStripClick"/>
+                    <Button x:Name="BtnEngMenu" Content="РЕГИСТРЫ" FontSize="11" Padding="7,2" Click="OnEngMenuClick"/>
+                    <Button x:Name="BtnHelpMain" Content="СПРАВКА" FontSize="11" Padding="7,2" Click="OnHelpMainClick"/>
+                    <Button x:Name="BtnIoPanel" Content="ПАНЕЛЬ I2C" FontSize="11" Padding="7,2" Click="OnIoPanelClick"/>
+                    <Button x:Name="BtnInputMode" Content="ВВОД: ГИБРИД" FontSize="11" Padding="7,2" Click="OnToggleInputModeClick"/>
+                    <ComboBox x:Name="CbDwinPort" Width="88" FontSize="11" Padding="5,1" ToolTip.Tip="COM-порт дисплея DWIN (RS-485 115200)"/>
+                    <Button x:Name="BtnDwinMirror" Content="📺 ЗЕРКАЛО: ВЫКЛ" FontSize="11" Padding="7,2" Click="OnToggleDwinMirrorClick" ToolTip.Tip="Зеркалировать страницы и теги на физический дисплей DWIN по Modbus RTU"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+
+        <!-- Левые софт-клавиши L1..L5 -->
+        <UniformGrid Grid.Row="1" Grid.Column="0" Rows="5" Margin="3">
+            <Button x:Name="BtnL1" Classes="softkey"/><Button x:Name="BtnL2" Classes="softkey"/>
+            <Button x:Name="BtnL3" Classes="softkey"/><Button x:Name="BtnL4" Classes="softkey"/>
+            <Button x:Name="BtnL5" Classes="softkey"/>
+        </UniformGrid>
+
+        <!-- Правые софт-клавиши R1..R5 -->
+        <UniformGrid Grid.Row="1" Grid.Column="2" Rows="5" Margin="3">
+            <Button x:Name="BtnR1" Classes="softkey"/><Button x:Name="BtnR2" Classes="softkey"/>
+            <Button x:Name="BtnR3" Classes="softkey"/><Button x:Name="BtnR4" Classes="softkey"/>
+            <Button x:Name="BtnR5" Classes="softkey"/>
+        </UniformGrid>
+
+        <!-- Центральный экран + строка состояния прибора + визуальный редактор -->
+        <Border Grid.Row="1" Grid.Column="1" Background="{DynamicResource ScreenBgBrush}" BorderBrush="{DynamicResource ScreenBorderBrush}" BorderThickness="1" Margin="3" CornerRadius="4" Padding="6">
+            <Grid>
+                <DockPanel>
+				   <Border x:Name="ScreenStatusBar" DockPanel.Dock="Top" Background="{DynamicResource HeaderBgBrush}" BorderBrush="{DynamicResource ScreenBorderBrush}" BorderThickness="1" CornerRadius="3" Padding="8,4" Margin="0,0,0,5">
+                        <Grid ColumnDefinitions="Auto,*,Auto">
+                            <TextBlock x:Name="TxtHeaderVars" Grid.Column="0" Text="U сети = 230 В" FontFamily="Consolas" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource HeaderTitleBrush}" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="TxtScreenNodeTitle" Grid.Column="1" Text="РУЧНОЕ УПРАВЛЕНИЕ" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource HeaderTitleBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="TxtScreenClock" Grid.Column="2" Text="Дата: 24.11.2026  Время: 10:21" FontFamily="Consolas" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource HeaderTitleBrush}" VerticalAlignment="Center"/>
+                        </Grid>
+                    </Border>
+
+
+                    <Border x:Name="HwStripPanel" DockPanel.Dock="Top" IsVisible="False" Background="{DynamicResource HeaderBgBrush}" BorderBrush="{DynamicResource HeaderBorderBrush}" BorderThickness="0,0,0,1" Padding="6,4" Margin="0,0,0,4"/>
+                    <Grid x:Name="ScreenHostGrid"/>
+                </DockPanel>
+                <ContentControl x:Name="EditorOverlayHost" IsVisible="False"/>
+            </Grid>
+        </Border>
+
+        <!-- Нижние вкладки Tab1..Tab5 -->
+        <UniformGrid Grid.Row="2" Grid.Column="1" Columns="5" Margin="3,0,3,3">
+            <Button x:Name="BtnTab1" Classes="softkey"/><Button x:Name="BtnTab2" Classes="softkey"/>
+            <Button x:Name="BtnTab3" Classes="softkey"/><Button x:Name="BtnTab4" Classes="softkey"/>
+            <Button x:Name="BtnTab5" Classes="softkey"/>
+        </UniformGrid>
+    </Grid>
+</Window>
+

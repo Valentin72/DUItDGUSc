@@ -1,0 +1,54 @@
+# ==============================================================================
+# ПОЛНОЕ ДЕРЕВО МЕНЮ (С УЧЁТОМ ПРАВИЛ ПАРСЕРА UISEEKER)
+# ==============================================================================
+
+# --- УРОВЕНЬ 1: ГЛАВНЫЕ ЭКРАНЫ (попадут в Tab1..Tab5 автоматически) ---
+
+1. ИСТОЧНИК | 2x2 | Poseidon.Regulator, Multimeter.MainLcd, Rza.AllChannels, Multimeter.SlotGrid
+  * [L1] Выход:\n10А/200А/U     | Action=CycleOutputType  | EnabledWhen=PsuEnabled==false
+  * [L2] Род тока:\nAC ~ / DC =  | Action=CycleAcDc        | EnabledWhen=PsuEnabled==false
+  * [L3] Диапазон:\n10..300 В    | Action=CycleSupplyRange | EnabledWhen=PsuEnabled==false
+  * [L4] Балласт:\n0/150/300 Ом  | Action=CycleBallast     | EnabledWhen=PsuEnabled==false
+  * [L5] Фильтр DC:\n0/1000 мкФ  | Action=ToggleCapFilter  | EnabledWhen=PsuEnabled==false
+  * [R1] ⏺ В протокол            | Action=LogProtocol      | Style=Accent
+  * [R2] ПУСК / СТОП\nВЫХОДА     | Action=TogglePsu        | Style=Active | When=PsuEnabled==true | Confirm=Подать напряжение на выход?
+  * [R3] Шаг энкод.:\n0.1..5 %   | Action=CycleEncStep
+
+  # --- УРОВЕНЬ 2: ПОДМЕНЮ ЭКРАНА 1 (автоматически займут R4 и R5 на родителе) ---
+  [R4] Вектор U/I/φ | 1x2 | Cpc.Phasor(VarU=Voltage;VarI=Current;VarPhi=PhaseAngle;MaxU=300;MaxI=200), Rza.AllChannels
+    * [L1] Опора фазы   | Action=CyclePhasePair
+    * [L2] Детектор     | Action=CycleDetector
+    * [R1] ⏺ В протокол | Action=LogProtocol | Style=Accent
+    * [R2] ПУСК / СТОП  | Action=TogglePsu   | Style=Active | When=PsuEnabled==true
+
+  [R5] Экран APPA 109N | 1x1 | Appa.109N
+    * [L1] HOLD         | Action=ToggleHold  | When=IsHold==true
+    * [L2] REL Δ        | Action=ToggleTag:AppaRel | When=AppaRel==1
+    * [L3] RANGE        | Action=CycleRange
+    * [L5] 💡 BLUE      | Action=ToggleTag:AppaBlue | Style=Active | When=AppaBlue!=0
+
+    # --- УРОВЕНЬ 3: ВЛОЖЕННОЕ ПОДМЕНЮ ВНУТРИ APPA 109N ---
+    [R1] Настройка щупов | 1x2 | Basic.SpinBox(Label=Коэф. клещей;Var=ClampRatio;Min=0.1;Max=1000;Step=1;Unit=x), Basic.Text(Text=Калибровка нуля входных цепей;FontSize=16)
+      * [L1] Сброс K=1  | Action=SetTag:ClampRatio=1
+
+2. ТЕСТЕР РЗА | 2x2 | Cpc.Ramping, Basic.SpinBox(Label=Ручная уставка;Var=PsuVoltageSet;Min=0;Max=300;Step=0.5;Unit=В), Basic.SpinBox(Label=Предел рампы;Var=RampEnd;Min=5;Max=300;Step=5;Unit=В), Basic.SpinBox(Label=Шаг рампы;Var=RampStep;Min=0.1;Max=10;Step=0.1;Unit=В)
+  * [L1] 📈 АВТОРАМПА\n(Поиск Kв) | Action=ToggleTag:RampEnable | Style=Accent | When=RampEnable==1
+  * [R1] ⏺ В протокол            | Action=LogProtocol | Style=Accent
+  * [R2] ПУСК / СТОП             | Action=TogglePsu   | Style=Active | When=PsuEnabled==true
+
+  [L5] Оценка допуска | 1x2 | Cpc.Assessment(Label=ДОПУСК СРАБ.;Var=Current;Nominal=1.5;TolPct=5.0), Rza.Threshold(Var=Current;Unit=А)
+
+3. ВРЕМЯ И АПВ | 2x2 | Manual.Time, Basic.SpinBox(Label=Уставка скачка;Var=PsuVoltageSet;Min=0;Max=300;Step=1;Unit=В), Basic.Progress(Label=Серия циклов;Value=0)
+  * [R1] ⏺ В протокол            | Action=LogProtocol | Style=Accent
+  * [R2] ПОДАТЬ СКАЧОК           | Action=TogglePsu   | Style=Active | When=PsuEnabled==true | Confirm=Подать скачок воздействия?
+  * [R3] Сброс таймера           | Action=RelayStartTrip
+
+4. ОСЦ И ВАХ ТТ | 1x1 | Oscilloscope.LeCroy
+  * [L1] Развертка 2 мс          | Action=SetTag:ScopeTimeDiv=2
+  * [L2] Развертка 5 мс          | Action=SetTag:ScopeTimeDiv=5
+  * [R1] RUN / STOP              | Action=ToggleHold | Style=Accent | When=IsHold==true
+
+  [L3] Снятие ВАХ ТТ | 1x1 | Cpc.VahPro
+    * [R1] ⏺ В протокол          | Action=LogProtocol | Style=Accent
+
+5. ПРОТОКОЛ | 1x1 | Protocol.Table
