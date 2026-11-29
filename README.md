@@ -27,6 +27,16 @@
 - **`1024×600` Demo Project / Готовый демо-проект** — sample 5-tab interface for **DMG10600K070_03WN** (*Splash / Voltmeter / Ammeter / Ohmmeter / Settings*).
 - **Live Mirror / Живое зеркало** — real-time streaming of page switches (`0x0084`) and `VP` register values over **RS-485 (`115200`)** without reflashing.
 
+
+## 📸 Hardware Preview / Фото на реальном дисплее
+
+<div align="center">
+
+![DWIN DMG10600K070_03WN Real Hardware](docs/images/real_display.jpg)
+
+*`DMG10600K070_03WN` (`1024×600`, T5L / DGUS II) running exported `DWIN_SET` project*
+
+</div>
 ### Quick Start
 
 ```bash
