@@ -170,7 +170,7 @@ public static class DwinProjectExportBridge
                 var rec = b.AsSpan(recPos, 32);
                 ushort code = BinaryPrimitives.ReadUInt16BigEndian(rec[..2]);
 
-                if (code == 0x5A20) // Real-Time Curve
+                if (code == 0x5A02) { ushort vp = BinaryPrimitives.ReadUInt16BigEndian(rec.Slice(6, 2)); short vMin = BinaryPrimitives.ReadInt16BigEndian(rec.Slice(8, 2)); short vMax = BinaryPrimitives.ReadInt16BigEndian(rec.Slice(10, 2)); ushort x1 = BinaryPrimitives.ReadUInt16BigEndian(rec.Slice(12, 2)); ushort x2 = BinaryPrimitives.ReadUInt16BigEndian(rec.Slice(14, 2)); ushort iconId = BinaryPrimitives.ReadUInt16BigEndian(rec.Slice(16, 2)); ushort y1 = BinaryPrimitives.ReadUInt16BigEndian(rec.Slice(18, 2)); byte lib = rec[22]; outWidgets.Add(new DwinDgusProjectWriter.DgusWidgetInfo(Kind: "Slider", PageId: p, X1: x1, Y1: y1, X2: Math.Max(x1 + 20, x2), Y2: y1 + 24, Vp: vp, TagName: resolveTag(vp), KeyCode: iconId, Min: vMin, Max: vMax, Channel: lib)); } else if (code == 0x5A20) // Real-Time Curve
                 {
                     ushort xs = BinaryPrimitives.ReadUInt16BigEndian(rec.Slice(8, 2));
                     ushort ys = BinaryPrimitives.ReadUInt16BigEndian(rec.Slice(10, 2));
