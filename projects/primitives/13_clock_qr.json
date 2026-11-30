@@ -1,71 +1,71 @@
 {
   "initialNodeId": "test_main",
+  "deviceName": "13_clock_qr.json",
   "nodes": [
     {
+      "layout": {
+        "rows": 3,
+        "mode": "Grid",
+        "columns": 2,
+        "widgets": [
+          {
+            "row": 2,
+            "colSpan": 2,
+            "parameters": {
+              "Label": "CHANGE QR VALUE (VOLTAGE)",
+              "Unit": "V",
+              "Max": "300",
+              "Step": "15",
+              "Min": "0",
+              "Var": "Voltage"
+            },
+            "col": 0,
+            "widgetType": "Basic.SpinBox"
+          },
+          {
+            "row": 0,
+            "parameters": {
+              "Format": "dd.MM.yyyy HH:mm:ss"
+            },
+            "col": 0,
+            "widgetType": "Basic.Clock"
+          },
+          {
+            "row": 1,
+            "parameters": {
+              "Format": "HH:mm:ss"
+            },
+            "col": 0,
+            "widgetType": "Basic.Clock"
+          },
+          {
+            "row": 0,
+            "parameters": {
+              "Var": "Voltage",
+              "Text": "https://github.com"
+            },
+            "col": 1,
+            "widgetType": "Basic.QrCode"
+          },
+          {
+            "row": 1,
+            "parameters": {
+              "Var": "Current",
+              "Text": "DWIN_T5L_DGUS2_TEST"
+            },
+            "col": 1,
+            "widgetType": "Basic.QrCode"
+          }
+        ]
+      },
+      "title": "13. STRESS TEST: Basic.Clock & Basic.QrCode",
+      "id": "test_main",
       "softKeys": {
         "Tab1": {
           "label": "13_clock_qr.json",
           "style": "Active"
         }
-      },
-      "id": "test_main",
-      "layout": {
-        "columns": 2,
-        "widgets": [
-          {
-            "colSpan": 2,
-            "parameters": {
-              "Step": "15",
-              "Max": "300",
-              "Label": "CHANGE QR VALUE (VOLTAGE)",
-              "Var": "Voltage",
-              "Min": "0",
-              "Unit": "V"
-            },
-            "widgetType": "Basic.SpinBox",
-            "row": 2,
-            "col": 0
-          },
-          {
-            "parameters": {
-              "Format": "dd.MM.yyyy HH:mm:ss"
-            },
-            "widgetType": "Basic.Clock",
-            "row": 0,
-            "col": 0
-          },
-          {
-            "parameters": {
-              "Format": "HH:mm:ss"
-            },
-            "widgetType": "Basic.Clock",
-            "row": 1,
-            "col": 0
-          },
-          {
-            "parameters": {
-              "Var": "Voltage",
-              "Text": "https://github.com"
-            },
-            "widgetType": "Basic.QrCode",
-            "row": 0,
-            "col": 1
-          },
-          {
-            "parameters": {
-              "Var": "Current",
-              "Text": "DWIN_T5L_DGUS2_TEST"
-            },
-            "widgetType": "Basic.QrCode",
-            "row": 1,
-            "col": 1
-          }
-        ],
-        "rows": 3,
-        "mode": "Grid"
-      },
-      "title": "13. STRESS TEST: Basic.Clock & Basic.QrCode"
+      }
     }
-  ],
-  "deviceName": "13_clock_qr.json"
+  ]
 }

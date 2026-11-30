@@ -1,57 +1,57 @@
 {
   "initialNodeId": "test_main",
+  "deviceName": "10_drag_slider.json",
   "nodes": [
     {
+      "layout": {
+        "rows": 2,
+        "mode": "Grid",
+        "columns": 2,
+        "widgets": [
+          {
+            "row": 0,
+            "parameters": {
+              "Label": "Voltage Set (0..300V)",
+              "Min": "0",
+              "Max": "300",
+              "Var": "PsuVoltageSet"
+            },
+            "col": 0,
+            "widgetType": "Basic.DragSlider"
+          },
+          {
+            "row": 0,
+            "parameters": {
+              "Label": "Offset Range (50..250V)",
+              "Min": "50",
+              "Max": "250",
+              "Var": "UmaxLimit"
+            },
+            "col": 1,
+            "widgetType": "Basic.DragSlider"
+          },
+          {
+            "row": 1,
+            "colSpan": 2,
+            "parameters": {
+              "Label": "FULL WIDTH BRIGHTNESS SLIDER (10..100%)",
+              "Min": "10",
+              "Max": "100",
+              "Var": "Backlight"
+            },
+            "col": 0,
+            "widgetType": "Basic.DragSlider"
+          }
+        ]
+      },
+      "title": "10. STRESS TEST: Basic.DragSlider (0x5A02+0xFE03)",
+      "id": "test_main",
       "softKeys": {
         "Tab1": {
           "label": "10_drag_slider.json",
           "style": "Active"
         }
-      },
-      "id": "test_main",
-      "layout": {
-        "columns": 2,
-        "widgets": [
-          {
-            "parameters": {
-              "Var": "PsuVoltageSet",
-              "Label": "Voltage Set (0..300V)",
-              "Max": "300",
-              "Min": "0"
-            },
-            "widgetType": "Basic.DragSlider",
-            "row": 0,
-            "col": 0
-          },
-          {
-            "parameters": {
-              "Var": "UmaxLimit",
-              "Label": "Offset Range (50..250V)",
-              "Max": "250",
-              "Min": "50"
-            },
-            "widgetType": "Basic.DragSlider",
-            "row": 0,
-            "col": 1
-          },
-          {
-            "colSpan": 2,
-            "parameters": {
-              "Var": "Backlight",
-              "Label": "FULL WIDTH BRIGHTNESS SLIDER (10..100%)",
-              "Max": "100",
-              "Min": "10"
-            },
-            "widgetType": "Basic.DragSlider",
-            "row": 1,
-            "col": 0
-          }
-        ],
-        "rows": 2,
-        "mode": "Grid"
-      },
-      "title": "10. STRESS TEST: Basic.DragSlider (0x5A02+0xFE03)"
+      }
     }
-  ],
-  "deviceName": "10_drag_slider.json"
+  ]
 }

@@ -1,122 +1,122 @@
 {
   "initialNodeId": "test_main",
+  "deviceName": "11_icon_var_bit.json",
   "nodes": [
     {
+      "layout": {
+        "rows": 3,
+        "mode": "Grid",
+        "columns": 3,
+        "widgets": [
+          {
+            "row": 2,
+            "parameters": {
+              "Label": "BITS MASK (0..7)",
+              "Min": "0",
+              "FracDigits": "0",
+              "Max": "7",
+              "Step": "1",
+              "Var": "OhmStatus"
+            },
+            "col": 0,
+            "widgetType": "Basic.SpinBox"
+          },
+          {
+            "row": 2,
+            "parameters": {
+              "Label": "AMP RANGE (0..2)",
+              "Min": "0",
+              "FracDigits": "0",
+              "Max": "2",
+              "Step": "1",
+              "Var": "AmpRange"
+            },
+            "col": 1,
+            "widgetType": "Basic.SpinBox"
+          },
+          {
+            "row": 2,
+            "parameters": {
+              "Label": "NET STATE (0..3)",
+              "Min": "0",
+              "FracDigits": "0",
+              "Max": "3",
+              "Step": "1",
+              "Var": "NetState"
+            },
+            "col": 2,
+            "widgetType": "Basic.SpinBox"
+          },
+          {
+            "row": 0,
+            "parameters": {
+              "Label": "Status Bit 0",
+              "Bit": "0",
+              "Var": "OhmStatus"
+            },
+            "col": 0,
+            "widgetType": "Basic.BitIcon"
+          },
+          {
+            "row": 0,
+            "parameters": {
+              "Label": "Status Bit 1",
+              "Bit": "1",
+              "Var": "OhmStatus"
+            },
+            "col": 1,
+            "widgetType": "Basic.BitIcon"
+          },
+          {
+            "row": 0,
+            "parameters": {
+              "Label": "Status Bit 2",
+              "Bit": "2",
+              "Var": "OhmStatus"
+            },
+            "col": 2,
+            "widgetType": "Basic.BitIcon"
+          },
+          {
+            "row": 1,
+            "parameters": {
+              "Label": "2 States",
+              "States": "OFF, ON",
+              "Var": "PsuEnabled"
+            },
+            "col": 0,
+            "widgetType": "Basic.IconVar"
+          },
+          {
+            "row": 1,
+            "parameters": {
+              "Label": "3 States",
+              "States": "AUTO, FINE, OVERLOAD",
+              "Var": "AmpRange"
+            },
+            "col": 1,
+            "widgetType": "Basic.IconVar"
+          },
+          {
+            "row": 1,
+            "parameters": {
+              "Label": "4 States",
+              "States": "OK, LOW, HIGH, OPEN",
+              "Var": "NetState"
+            },
+            "col": 2,
+            "widgetType": "Basic.IconVar"
+          }
+        ]
+      },
+      "title": "11. STRESS TEST: Basic.IconVar & Basic.BitIcon",
+      "id": "test_main",
       "softKeys": {
         "Tab1": {
           "label": "11_icon_var_bit.json",
           "style": "Active"
         }
-      },
-      "id": "test_main",
-      "layout": {
-        "columns": 3,
-        "widgets": [
-          {
-            "parameters": {
-              "Max": "7",
-              "Label": "BITS MASK (0..7)",
-              "Var": "OhmStatus",
-              "FracDigits": "0",
-              "Min": "0",
-              "Step": "1"
-            },
-            "widgetType": "Basic.SpinBox",
-            "row": 2,
-            "col": 0
-          },
-          {
-            "parameters": {
-              "Max": "2",
-              "Label": "AMP RANGE (0..2)",
-              "Var": "AmpRange",
-              "FracDigits": "0",
-              "Min": "0",
-              "Step": "1"
-            },
-            "widgetType": "Basic.SpinBox",
-            "row": 2,
-            "col": 1
-          },
-          {
-            "parameters": {
-              "Max": "3",
-              "Label": "NET STATE (0..3)",
-              "Var": "NetState",
-              "FracDigits": "0",
-              "Min": "0",
-              "Step": "1"
-            },
-            "widgetType": "Basic.SpinBox",
-            "row": 2,
-            "col": 2
-          },
-          {
-            "parameters": {
-              "Var": "OhmStatus",
-              "Label": "Status Bit 0",
-              "Bit": "0"
-            },
-            "widgetType": "Basic.BitIcon",
-            "row": 0,
-            "col": 0
-          },
-          {
-            "parameters": {
-              "Var": "OhmStatus",
-              "Label": "Status Bit 1",
-              "Bit": "1"
-            },
-            "widgetType": "Basic.BitIcon",
-            "row": 0,
-            "col": 1
-          },
-          {
-            "parameters": {
-              "Var": "OhmStatus",
-              "Label": "Status Bit 2",
-              "Bit": "2"
-            },
-            "widgetType": "Basic.BitIcon",
-            "row": 0,
-            "col": 2
-          },
-          {
-            "parameters": {
-              "States": "OFF, ON",
-              "Var": "PsuEnabled",
-              "Label": "2 States"
-            },
-            "widgetType": "Basic.IconVar",
-            "row": 1,
-            "col": 0
-          },
-          {
-            "parameters": {
-              "States": "AUTO, FINE, OVERLOAD",
-              "Var": "AmpRange",
-              "Label": "3 States"
-            },
-            "widgetType": "Basic.IconVar",
-            "row": 1,
-            "col": 1
-          },
-          {
-            "parameters": {
-              "States": "OK, LOW, HIGH, OPEN",
-              "Var": "NetState",
-              "Label": "4 States"
-            },
-            "widgetType": "Basic.IconVar",
-            "row": 1,
-            "col": 2
-          }
-        ],
-        "rows": 3,
-        "mode": "Grid"
-      },
-      "title": "11. STRESS TEST: Basic.IconVar & Basic.BitIcon"
+      }
     }
-  ],
-  "deviceName": "11_icon_var_bit.json"
+  ]
 }

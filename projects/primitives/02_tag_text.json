@@ -1,87 +1,87 @@
 {
   "initialNodeId": "test_main",
+  "deviceName": "02_tag_text.json",
   "nodes": [
     {
+      "layout": {
+        "rows": 2,
+        "mode": "Grid",
+        "columns": 3,
+        "widgets": [
+          {
+            "row": 0,
+            "parameters": {
+              "Label": "NetState (States)",
+              "States": "READY, RUN, FAULT, PAUSE",
+              "Var": "NetState"
+            },
+            "col": 0,
+            "widgetType": "Basic.TagText"
+          },
+          {
+            "row": 0,
+            "parameters": {
+              "Label": "AmpRange (States)",
+              "States": "AUTO 20A, FINE 2A, OVLD",
+              "Var": "AmpRange"
+            },
+            "col": 1,
+            "widgetType": "Basic.TagText"
+          },
+          {
+            "row": 0,
+            "parameters": {
+              "Format": "F0",
+              "Label": "Voltage (F0)",
+              "Unit": "V",
+              "Var": "Voltage"
+            },
+            "col": 2,
+            "widgetType": "Basic.TagText"
+          },
+          {
+            "row": 1,
+            "parameters": {
+              "Format": "F1",
+              "Label": "Voltage (F1)",
+              "Unit": "V",
+              "Var": "Voltage"
+            },
+            "col": 0,
+            "widgetType": "Basic.TagText"
+          },
+          {
+            "row": 1,
+            "parameters": {
+              "Format": "F2",
+              "Label": "Current (F2)",
+              "Unit": "A",
+              "Var": "Current"
+            },
+            "col": 1,
+            "widgetType": "Basic.TagText"
+          },
+          {
+            "row": 1,
+            "parameters": {
+              "Format": "F3",
+              "Label": "Frequency (F3)",
+              "Unit": "Hz",
+              "Var": "Frequency"
+            },
+            "col": 2,
+            "widgetType": "Basic.TagText"
+          }
+        ]
+      },
+      "title": "02. STRESS TEST: Basic.TagText",
+      "id": "test_main",
       "softKeys": {
         "Tab1": {
           "label": "02_tag_text.json",
           "style": "Active"
         }
-      },
-      "id": "test_main",
-      "layout": {
-        "columns": 3,
-        "widgets": [
-          {
-            "parameters": {
-              "States": "READY, RUN, FAULT, PAUSE",
-              "Var": "NetState",
-              "Label": "NetState (States)"
-            },
-            "widgetType": "Basic.TagText",
-            "row": 0,
-            "col": 0
-          },
-          {
-            "parameters": {
-              "States": "AUTO 20A, FINE 2A, OVLD",
-              "Var": "AmpRange",
-              "Label": "AmpRange (States)"
-            },
-            "widgetType": "Basic.TagText",
-            "row": 0,
-            "col": 1
-          },
-          {
-            "parameters": {
-              "Unit": "V",
-              "Var": "Voltage",
-              "Label": "Voltage (F0)",
-              "Format": "F0"
-            },
-            "widgetType": "Basic.TagText",
-            "row": 0,
-            "col": 2
-          },
-          {
-            "parameters": {
-              "Unit": "V",
-              "Var": "Voltage",
-              "Label": "Voltage (F1)",
-              "Format": "F1"
-            },
-            "widgetType": "Basic.TagText",
-            "row": 1,
-            "col": 0
-          },
-          {
-            "parameters": {
-              "Unit": "A",
-              "Var": "Current",
-              "Label": "Current (F2)",
-              "Format": "F2"
-            },
-            "widgetType": "Basic.TagText",
-            "row": 1,
-            "col": 1
-          },
-          {
-            "parameters": {
-              "Unit": "Hz",
-              "Var": "Frequency",
-              "Label": "Frequency (F3)",
-              "Format": "F3"
-            },
-            "widgetType": "Basic.TagText",
-            "row": 1,
-            "col": 2
-          }
-        ],
-        "rows": 2,
-        "mode": "Grid"
-      },
-      "title": "02. STRESS TEST: Basic.TagText"
+      }
     }
-  ],
-  "deviceName": "02_tag_text.json"
+  ]
 }
