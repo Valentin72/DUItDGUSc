@@ -124,7 +124,7 @@ public sealed partial class DwinConv
                         _sprites40.Add((SpriteLib40.Jpeg(sbmp), sw, sh));
                     }
                     if (stArr.Length > 0)
-                        show.Add(new Show00VariableIcon { Vp = vp, X = Math.Max(x1 + 8, (x1 + x2) / 2 - 80), Y = (y1 + y2) / 2 - 16, VMin = 0, VMax = (short)(stArr.Length - 1), IconMin = stStart, IconMax = (ushort)(stStart + stArr.Length - 1), Lib = 40 });
+                        show.Add(new Show00VariableIcon { Vp = vp, X = x1 + 8, Y = y1 + 24, VMin = 0, VMax = (short)(stArr.Length - 1), IconMin = stStart, IconMax = (ushort)(stStart + stArr.Length - 1), Lib = 40 });
                     break;
                 }
                 case "Basic.SpinBox":

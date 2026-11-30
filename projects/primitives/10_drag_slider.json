@@ -1,57 +1,57 @@
 {
-  "initialNodeId": "test_main",
-  "deviceName": "10_drag_slider.json",
   "nodes": [
     {
       "layout": {
         "rows": 2,
-        "mode": "Grid",
         "columns": 2,
         "widgets": [
           {
-            "row": 0,
             "parameters": {
-              "Label": "Voltage Set (0..300V)",
-              "Min": "0",
               "Max": "300",
-              "Var": "PsuVoltageSet"
+              "Label": "Voltage Set (0..300V)",
+              "Var": "PsuVoltageSet",
+              "Min": "0"
             },
+            "row": 0,
             "col": 0,
             "widgetType": "Basic.DragSlider"
           },
           {
-            "row": 0,
             "parameters": {
-              "Label": "Offset Range (50..250V)",
-              "Min": "50",
               "Max": "250",
-              "Var": "UmaxLimit"
+              "Label": "Offset Range (50..250V)",
+              "Var": "UmaxLimit",
+              "Min": "50"
             },
+            "row": 0,
             "col": 1,
             "widgetType": "Basic.DragSlider"
           },
           {
-            "row": 1,
             "colSpan": 2,
+            "row": 1,
             "parameters": {
-              "Label": "FULL WIDTH BRIGHTNESS SLIDER (10..100%)",
-              "Min": "10",
               "Max": "100",
-              "Var": "Backlight"
+              "Label": "FULL WIDTH BRIGHTNESS SLIDER (10..100%)",
+              "Var": "Backlight",
+              "Min": "10"
             },
             "col": 0,
             "widgetType": "Basic.DragSlider"
           }
-        ]
+        ],
+        "mode": "Grid"
       },
-      "title": "10. STRESS TEST: Basic.DragSlider (0x5A02+0xFE03)",
-      "id": "test_main",
       "softKeys": {
         "Tab1": {
-          "label": "10_drag_slider.json",
-          "style": "Active"
+          "style": "Active",
+          "label": "10_drag_slider.json"
         }
-      }
+      },
+      "id": "test_main",
+      "title": "10. STRESS TEST: Basic.DragSlider (0x5A02+0xFE03)"
     }
-  ]
+  ],
+  "initialNodeId": "test_main",
+  "deviceName": "10_drag_slider.json"
 }

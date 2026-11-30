@@ -41,7 +41,10 @@ Save-Menu "05_num_input.json" "05. STRESS TEST: Basic.NumInput" 2 2 @(
     @{ widgetType = "Basic.NumInput"; row = 1; col = 0; parameters = @{ Label = "Backlight (Frac=0)"; Var = "Backlight"; Unit = "%"; Min = "10"; Max = "100"; IntDigits = "3"; FracDigits = "0" } }
     @{ widgetType = "Basic.NumInput"; row = 1; col = 1; parameters = @{ Label = "Signed (-100..100)"; Var = "PsuVoltageSet"; Unit = "V"; Min = "-100"; Max = "100"; IntDigits = "3"; FracDigits = "1" } }
 )
-Save-Menu "06_button.json" "06. STRESS TEST: Basic.Button" 2 3 @(
+Save-Menu "06_button.json" "06. STRESS TEST: Basic.Button" 3 3 @(
+    @{ widgetType = "Basic.TagText"; row = 2; col = 0; parameters = @{ Label = "UmaxLimit (V)"; Var = "UmaxLimit"; Unit = "V"; Format = "F1" } }
+    @{ widgetType = "Basic.TagText"; row = 2; col = 1; parameters = @{ Label = "PsuEnabled"; Var = "PsuEnabled"; States = "OFF (0), ON (1)" } }
+    @{ widgetType = "Basic.TagText"; row = 2; col = 2; parameters = @{ Label = "AmpRange"; Var = "AmpRange"; States = "AUTO (0), FINE (1), OVLD (2)" } }
     @{ widgetType = "Basic.Button"; row = 0; col = 0; parameters = @{ Label = "StepTag +5V"; Action = "StepTag"; Param = "UmaxLimit:5"; Style = "Accent" } }
     @{ widgetType = "Basic.Button"; row = 0; col = 1; parameters = @{ Label = "StepTag -5V"; Action = "StepTag"; Param = "UmaxLimit:-5"; Style = "Default" } }
     @{ widgetType = "Basic.Button"; row = 0; col = 2; parameters = @{ Label = "ToggleTag (0/1)"; Action = "ToggleTag"; Param = "PsuEnabled"; Style = "Active" } }

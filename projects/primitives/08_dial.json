@@ -1,105 +1,105 @@
 {
-  "initialNodeId": "test_main",
-  "deviceName": "08_dial.json",
   "nodes": [
     {
       "layout": {
         "rows": 3,
-        "mode": "Grid",
         "columns": 2,
         "widgets": [
           {
-            "row": 2,
             "parameters": {
-              "Label": "ROTATE VOLTAGE DIAL (0..300V)",
               "Unit": "V",
-              "Max": "300",
+              "Min": "0",
               "Step": "30",
-              "Min": "0",
-              "Var": "Voltage"
+              "Label": "ROTATE VOLTAGE DIAL (0..300V)",
+              "Var": "Voltage",
+              "Max": "300"
             },
-            "col": 0,
-            "widgetType": "Basic.SpinBox"
-          },
-          {
             "row": 2,
+            "col": 0,
+            "widgetType": "Basic.SpinBox"
+          },
+          {
             "parameters": {
-              "Label": "ROTATE CURRENT DIAL (0..20A)",
               "Unit": "A",
-              "Max": "20",
-              "Step": "2",
               "Min": "0",
-              "Var": "Current"
+              "Step": "2",
+              "Label": "ROTATE CURRENT DIAL (0..20A)",
+              "Var": "Current",
+              "Max": "20"
             },
+            "row": 2,
             "col": 1,
             "widgetType": "Basic.SpinBox"
           },
           {
-            "row": 0,
             "parameters": {
-              "Label": "Sweep -90..+90",
               "Unit": "V",
-              "AngleStart": "-90",
-              "Max": "300",
-              "AngleEnd": "90",
               "Min": "0",
-              "Var": "Voltage"
+              "AngleEnd": "90",
+              "AngleStart": "-90",
+              "Label": "Sweep -90..+90",
+              "Var": "Voltage",
+              "Max": "300"
             },
+            "row": 0,
             "col": 0,
             "widgetType": "Basic.Dial"
           },
           {
-            "row": 0,
             "parameters": {
-              "Label": "Sweep -135..+135",
               "Unit": "A",
-              "AngleStart": "-135",
-              "Max": "20",
-              "AngleEnd": "135",
               "Min": "0",
-              "Var": "Current"
+              "AngleEnd": "135",
+              "AngleStart": "-135",
+              "Label": "Sweep -135..+135",
+              "Var": "Current",
+              "Max": "20"
             },
+            "row": 0,
             "col": 1,
             "widgetType": "Basic.Dial"
           },
           {
-            "row": 1,
             "parameters": {
-              "Label": "Sweep 0..180",
               "Unit": "%",
-              "AngleStart": "0",
-              "Max": "100",
-              "AngleEnd": "180",
               "Min": "0",
-              "Var": "Backlight"
+              "AngleEnd": "180",
+              "AngleStart": "0",
+              "Label": "Sweep 0..180",
+              "Var": "Backlight",
+              "Max": "100"
             },
+            "row": 1,
             "col": 0,
             "widgetType": "Basic.Dial"
           },
           {
-            "row": 1,
             "parameters": {
-              "Label": "Sweep -150..+150",
               "Unit": "Hz",
-              "AngleStart": "-150",
-              "Max": "65",
-              "AngleEnd": "150",
               "Min": "45",
-              "Var": "Frequency"
+              "AngleEnd": "150",
+              "AngleStart": "-150",
+              "Label": "Sweep -150..+150",
+              "Var": "Frequency",
+              "Max": "65"
             },
+            "row": 1,
             "col": 1,
             "widgetType": "Basic.Dial"
           }
-        ]
+        ],
+        "mode": "Grid"
       },
-      "title": "08. STRESS TEST: Basic.Dial (0x5A06)",
-      "id": "test_main",
       "softKeys": {
         "Tab1": {
-          "label": "08_dial.json",
-          "style": "Active"
+          "style": "Active",
+          "label": "08_dial.json"
         }
-      }
+      },
+      "id": "test_main",
+      "title": "08. STRESS TEST: Basic.Dial (0x5A06)"
     }
-  ]
+  ],
+  "initialNodeId": "test_main",
+  "deviceName": "08_dial.json"
 }

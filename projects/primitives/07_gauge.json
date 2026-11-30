@@ -1,88 +1,88 @@
 {
-  "initialNodeId": "test_main",
-  "deviceName": "07_gauge.json",
   "nodes": [
     {
       "layout": {
         "rows": 3,
-        "mode": "Grid",
         "columns": 3,
         "widgets": [
           {
-            "row": 2,
             "colSpan": 2,
+            "row": 2,
             "parameters": {
-              "Label": "INPUT VOLTAGE (0..300V)",
               "Unit": "V",
-              "Max": "300",
-              "Step": "25",
               "Min": "0",
-              "Var": "Voltage"
+              "Step": "25",
+              "Label": "INPUT VOLTAGE (0..300V)",
+              "Var": "Voltage",
+              "Max": "300"
             },
             "col": 0,
             "widgetType": "Basic.SpinBox"
           },
           {
-            "row": 2,
             "parameters": {
-              "Label": "INPUT CURRENT (0..20A)",
               "Unit": "A",
-              "Max": "20",
-              "Step": "2",
               "Min": "0",
-              "Var": "Current"
+              "Step": "2",
+              "Label": "INPUT CURRENT (0..20A)",
+              "Var": "Current",
+              "Max": "20"
             },
+            "row": 2,
             "col": 2,
             "widgetType": "Basic.SpinBox"
           },
           {
-            "widgetType": "Basic.Gauge",
+            "colSpan": 2,
             "parameters": {
-              "Label": "MAIN VOLTAGE GAUGE",
-              "Min": "0",
-              "Unit": "V",
               "Max": "300",
-              "Var": "Voltage"
+              "Label": "MAIN VOLTAGE GAUGE",
+              "Var": "Voltage",
+              "Min": "0",
+              "Unit": "V"
             },
+            "row": 0,
             "rowSpan": 2,
             "col": 0,
-            "row": 0,
-            "colSpan": 2
+            "widgetType": "Basic.Gauge"
           },
           {
-            "row": 0,
             "parameters": {
-              "Label": "CURRENT",
-              "Min": "0",
-              "Unit": "A",
               "Max": "20",
-              "Var": "Current"
+              "Label": "CURRENT",
+              "Var": "Current",
+              "Min": "0",
+              "Unit": "A"
             },
+            "row": 0,
             "col": 2,
             "widgetType": "Basic.Gauge"
           },
           {
-            "row": 1,
             "parameters": {
-              "Label": "FREQUENCY",
-              "Min": "45",
-              "Unit": "Hz",
               "Max": "65",
-              "Var": "Frequency"
+              "Label": "FREQUENCY",
+              "Var": "Frequency",
+              "Min": "45",
+              "Unit": "Hz"
             },
+            "row": 1,
             "col": 2,
             "widgetType": "Basic.Gauge"
           }
-        ]
+        ],
+        "mode": "Grid"
       },
-      "title": "07. STRESS TEST: Basic.Gauge",
-      "id": "test_main",
       "softKeys": {
         "Tab1": {
-          "label": "07_gauge.json",
-          "style": "Active"
+          "style": "Active",
+          "label": "07_gauge.json"
         }
-      }
+      },
+      "id": "test_main",
+      "title": "07. STRESS TEST: Basic.Gauge"
     }
-  ]
+  ],
+  "initialNodeId": "test_main",
+  "deviceName": "07_gauge.json"
 }

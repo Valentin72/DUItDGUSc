@@ -1,61 +1,61 @@
 {
-  "initialNodeId": "test_main",
-  "deviceName": "12_curve_scroll.json",
   "nodes": [
     {
       "layout": {
         "rows": 3,
-        "mode": "Grid",
         "columns": 2,
         "widgets": [
           {
-            "row": 0,
-            "rowSpan": 2,
             "parameters": {
-              "Label": "OSCILLOSCOPE CH0",
-              "Channel": "0"
+              "Channel": "0",
+              "Label": "OSCILLOSCOPE CH0"
             },
+            "rowSpan": 2,
+            "row": 0,
             "col": 0,
             "widgetType": "Basic.Curve"
           },
           {
-            "row": 0,
-            "rowSpan": 2,
             "parameters": {
-              "Label": "OSCILLOSCOPE CH1",
-              "Channel": "1"
+              "Channel": "1",
+              "Label": "OSCILLOSCOPE CH1"
             },
+            "rowSpan": 2,
+            "row": 0,
             "col": 1,
             "widgetType": "Basic.Curve"
           },
           {
-            "row": 2,
             "parameters": {
-              "Speed": "1",
-              "Text": "Slow Scroll Speed=1 (0x5A07)"
+              "Text": "Slow Scroll Speed=1 (0x5A07)",
+              "Speed": "1"
             },
+            "row": 2,
             "col": 0,
             "widgetType": "Basic.ScrollText"
           },
           {
-            "row": 2,
             "parameters": {
-              "Speed": "5",
-              "Text": "Fast Scroll Speed=5 (0x5A07) - Realtime Banner!"
+              "Text": "Fast Scroll Speed=5 (0x5A07) - Realtime Banner!",
+              "Speed": "5"
             },
+            "row": 2,
             "col": 1,
             "widgetType": "Basic.ScrollText"
           }
-        ]
+        ],
+        "mode": "Grid"
       },
-      "title": "12. STRESS TEST: Basic.Curve & Basic.ScrollText",
-      "id": "test_main",
       "softKeys": {
         "Tab1": {
-          "label": "12_curve_scroll.json",
-          "style": "Active"
+          "style": "Active",
+          "label": "12_curve_scroll.json"
         }
-      }
+      },
+      "id": "test_main",
+      "title": "12. STRESS TEST: Basic.Curve & Basic.ScrollText"
     }
-  ]
+  ],
+  "initialNodeId": "test_main",
+  "deviceName": "12_curve_scroll.json"
 }

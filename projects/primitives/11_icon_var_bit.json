@@ -1,122 +1,122 @@
 {
-  "initialNodeId": "test_main",
-  "deviceName": "11_icon_var_bit.json",
   "nodes": [
     {
       "layout": {
         "rows": 3,
-        "mode": "Grid",
         "columns": 3,
         "widgets": [
           {
-            "row": 2,
             "parameters": {
+              "Min": "0",
+              "FracDigits": "0",
+              "Step": "1",
               "Label": "BITS MASK (0..7)",
-              "Min": "0",
-              "FracDigits": "0",
-              "Max": "7",
-              "Step": "1",
-              "Var": "OhmStatus"
+              "Var": "OhmStatus",
+              "Max": "7"
             },
+            "row": 2,
             "col": 0,
             "widgetType": "Basic.SpinBox"
           },
           {
-            "row": 2,
             "parameters": {
+              "Min": "0",
+              "FracDigits": "0",
+              "Step": "1",
               "Label": "AMP RANGE (0..2)",
-              "Min": "0",
-              "FracDigits": "0",
-              "Max": "2",
-              "Step": "1",
-              "Var": "AmpRange"
+              "Var": "AmpRange",
+              "Max": "2"
             },
+            "row": 2,
             "col": 1,
             "widgetType": "Basic.SpinBox"
           },
           {
-            "row": 2,
             "parameters": {
-              "Label": "NET STATE (0..3)",
               "Min": "0",
               "FracDigits": "0",
-              "Max": "3",
               "Step": "1",
-              "Var": "NetState"
+              "Label": "NET STATE (0..3)",
+              "Var": "NetState",
+              "Max": "3"
             },
+            "row": 2,
             "col": 2,
             "widgetType": "Basic.SpinBox"
           },
           {
-            "row": 0,
             "parameters": {
-              "Label": "Status Bit 0",
               "Bit": "0",
+              "Label": "Status Bit 0",
               "Var": "OhmStatus"
             },
+            "row": 0,
             "col": 0,
             "widgetType": "Basic.BitIcon"
           },
           {
-            "row": 0,
             "parameters": {
-              "Label": "Status Bit 1",
               "Bit": "1",
+              "Label": "Status Bit 1",
               "Var": "OhmStatus"
             },
+            "row": 0,
             "col": 1,
             "widgetType": "Basic.BitIcon"
           },
           {
-            "row": 0,
             "parameters": {
-              "Label": "Status Bit 2",
               "Bit": "2",
+              "Label": "Status Bit 2",
               "Var": "OhmStatus"
             },
+            "row": 0,
             "col": 2,
             "widgetType": "Basic.BitIcon"
           },
           {
-            "row": 1,
             "parameters": {
-              "Label": "2 States",
               "States": "OFF, ON",
+              "Label": "2 States",
               "Var": "PsuEnabled"
             },
+            "row": 1,
             "col": 0,
             "widgetType": "Basic.IconVar"
           },
           {
-            "row": 1,
             "parameters": {
-              "Label": "3 States",
               "States": "AUTO, FINE, OVERLOAD",
+              "Label": "3 States",
               "Var": "AmpRange"
             },
+            "row": 1,
             "col": 1,
             "widgetType": "Basic.IconVar"
           },
           {
-            "row": 1,
             "parameters": {
-              "Label": "4 States",
               "States": "OK, LOW, HIGH, OPEN",
+              "Label": "4 States",
               "Var": "NetState"
             },
+            "row": 1,
             "col": 2,
             "widgetType": "Basic.IconVar"
           }
-        ]
+        ],
+        "mode": "Grid"
       },
-      "title": "11. STRESS TEST: Basic.IconVar & Basic.BitIcon",
-      "id": "test_main",
       "softKeys": {
         "Tab1": {
-          "label": "11_icon_var_bit.json",
-          "style": "Active"
+          "style": "Active",
+          "label": "11_icon_var_bit.json"
         }
-      }
+      },
+      "id": "test_main",
+      "title": "11. STRESS TEST: Basic.IconVar & Basic.BitIcon"
     }
-  ]
+  ],
+  "initialNodeId": "test_main",
+  "deviceName": "11_icon_var_bit.json"
 }
