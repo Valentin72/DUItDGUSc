@@ -60,3 +60,5 @@ DGUS_Project/
 dist/
 .vs/
 *.user
+release/
+DGUS_Project/

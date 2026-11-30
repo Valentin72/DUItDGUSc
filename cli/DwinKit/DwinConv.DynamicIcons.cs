@@ -16,7 +16,7 @@ public sealed partial class DwinConv
 
         string[] chars = { "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", ".", "-" };
         foreach (var ch in chars)
-            _sprites40.Add(RenderArtisticGlyph(ch, 22, 38, Theme.ScreenBg, Theme.PrimaryInk));
+            _sprites40.Add(RenderArtisticGlyph(ch, 22, 38, "#000000", Theme.PrimaryInk));
 
         var states = new (string T, string Bg, string Fg)[]
         {
@@ -68,7 +68,7 @@ public sealed partial class DwinConv
         ushort startIdx = (ushort)_sprites40.Count;
         string[] chars = { "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", ".", "-" };
         foreach (var chStr in chars)
-            _sprites40.Add(RenderArtisticGlyph(chStr, cw, ch, Theme.ScreenBg, Theme.PrimaryInk));
+            _sprites40.Add(RenderArtisticGlyph(chStr, cw, ch, "#000000", Theme.PrimaryInk));
 
         return (startIdx, cw, ch);
     }

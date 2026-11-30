@@ -106,13 +106,27 @@ public sealed partial class DwinConv
                     int artY = y1 + 22 + Math.Max(2, ((y2 - y1 - 28) - chA) / 2);
                     show.Add(new Show03ArtisticVar { Vp = vp, X = artX, Y = artY, Icon0 = icon0, NInt = nInt, NDot = nDot, Lib = 40 });
                     break;
-                }case "Basic.IconVar":
+                }                case "Basic.IconVar":
+                {
                     DrawWrappedText(cv, lbl, x1 + 3, y1 + 2, x2 - 3, y1 + 22, Theme.PrimaryInk, 9f, true);
-                    int bwIcon = Math.Min(118, x2 - x1 - 12), ix = (x1 + x2 - bwIcon) / 2, iy = (y1 + y2) / 2 - 10;
-                    DrawBox(cv, ix, iy, ix + bwIcon, iy + 34, "#1E293B", Theme.PrimaryInk);
-                    DrawText(cv, "0:ОТКЛ  1:ВКЛ", ix + 2, iy + 17, ix + bwIcon - 2, iy + 33, Theme.CardBg, 7.5f, false);
-                    show.Add(new Show10DataVar { Vp = vp, X = (x1 + x2) / 2 - 6, Y = iy + 2, Color565 = Theme.PrimaryInk565, FontIdx = 12, NInt = 1, NDot = 0 });
+                    var stArr = P("States", "OFF, ON, ERR").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+                    EnsureBaseSprites40();
+                    int sw = Math.Max(40, x2 - x1 - 16), sh = Math.Max(22, y2 - y1 - 28);
+                    ushort stStart = (ushort)_sprites40.Count;
+                    for (int si = 0; si < stArr.Length; si++)
+                    {
+                        string bgS = si == 0 ? "#1E293B" : (si == 1 ? "#15803D" : "#B91C1C");
+                        using var sbmp = new SkiaSharp.SKBitmap(sw, sh);
+                        using var scv = new SkiaSharp.SKCanvas(sbmp);
+                        scv.Clear(SkiaSharp.SKColor.Parse(bgS));
+                        DrawBox(scv, 0, 0, sw - 1, sh - 1, bgS, Theme.PrimaryInk, 1.5f);
+                        DrawWrappedText(scv, stArr[si], 2, 0, sw - 2, sh, "#FFFFFF", 9.5f, true);
+                        _sprites40.Add((SpriteLib40.Jpeg(sbmp), sw, sh));
+                    }
+                    if (stArr.Length > 0)
+                        show.Add(new Show00VariableIcon { Vp = vp, X = x1 + 8, Y = y1 + 24, VMin = 0, VMax = (short)(stArr.Length - 1), IconMin = stStart, IconMax = (ushort)(stStart + stArr.Length - 1), Lib = 40 });
                     break;
+                }
                 case "Basic.SpinBox":
                     DrawSpinFrame(cv, x1, y1, x2, y2, lbl, unit);
                     double st = double.Parse(P("Step", "1"), System.Globalization.CultureInfo.InvariantCulture);
@@ -230,15 +244,15 @@ public sealed partial class DwinConv
                 case "Basic.Clock":
                 {
                     int cx = (x1 + x2) / 2 - 76, cy = (y1 + y2) / 2 - 8;
-                    show.Add(new Show12RtcClock { X = cx, Y = cy, Color565 = Theme.PrimaryInk565, FontSize = 16 });
+                    show.Add(new Show12RtcClock { X = x1 + 10, Y = (y1 + y2) / 2 - 8, Color565 = Theme.PrimaryInk565, FontSize = 14 });
                     break;
                 }
-                case "Basic.QrCode":
+                                case "Basic.QrCode":
                 {
                     int sz = Math.Min(x2 - x1 - 12, y2 - y1 - 12);
                     int qx = (x1 + x2 - sz) / 2, qy = (y1 + y2 - sz) / 2;
-                    DrawBox(cv, qx, qy, qx + sz, qy + sz, "#FFFFFF", Theme.PrimaryInk, 1.5f);
-                    DrawText(cv, "QR", qx, qy, qx + sz, qy + sz, "#000000", 11f, true);
+                    byte pxSz = (byte)Math.Clamp(sz / 29, 2, 12);
+                    show.Add(new Show06QrCode { Vp = vp, X = qx, Y = qy, PixelSize = pxSz });
                     break;
                 }
                 case "Basic.TextVar":

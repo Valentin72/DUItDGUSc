@@ -74,9 +74,9 @@ public sealed class Show12RtcClock : IDgusRec
     public byte[] ToBytes()
     {
         var b = Be.New32();
-        Rec.ShowHead(b, 0x12, 0x000D);
+        Rec.ShowHead(b, 0x13, 0x000D); Be.W16(b, 6, 0x0010);
         Be.W16(b, 8, Be.ClampU(X)); Be.W16(b, 10, Be.ClampU(Y));
-        Be.W16(b, 12, Color565); Be.Set(b, 14, Font0); Be.Set(b, 15, FontSize);
+        Be.W16(b, 12, Color565); Be.Set(b, 14, Font0); Be.Set(b, 15, FontSize); var fmt = System.Text.Encoding.ASCII.GetBytes("Y-M-D H:M:S"); Array.Copy(fmt, 0, b, 16, Math.Min(fmt.Length, 15));
         return b;
     }
 

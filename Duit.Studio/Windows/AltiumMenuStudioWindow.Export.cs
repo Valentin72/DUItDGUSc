@@ -21,13 +21,13 @@ namespace Duit.Windows
             _onSavedCallback();
 
             string root = FindRepoRoot();
-                            string[] dllCands = {
+                            string dwinKitExe = Path.Combine(AppContext.BaseDirectory, "DwinKit.exe"); string[] dllCands = {
                     Path.Combine(AppContext.BaseDirectory, "DwinKit.dll"),
                     Path.Combine(root, "cli", "DwinKit", "bin", "Release", "net10.0", "DwinKit.dll"),
                     Path.Combine(root, "cli", "DwinKit", "bin", "Debug", "net10.0", "DwinKit.dll")
                 };
                 string? dwinKitDll = dllCands.FirstOrDefault(File.Exists);
-                if (string.IsNullOrEmpty(dwinKitDll))
+                if (!File.Exists(dwinKitExe) && string.IsNullOrEmpty(dwinKitDll))
                 {
                     _lblStatusBanner.Text = StudioLoc.T("Ошибка: не найден DwinKit.dll", "Error: DwinKit.dll not found");
                     return;
@@ -64,7 +64,7 @@ namespace Duit.Windows
             var palDto = new { Name = themeName, pal.WinBg, pal.HeaderBg, pal.HeaderBorder, pal.HeaderTitle, pal.ScreenBg, pal.ScreenBorder, pal.KeyBg, pal.KeyFg, pal.KeyBorder, pal.KeyActiveBg, pal.KeyActiveFg, pal.KeyAccentBg, pal.KeyAccentFg, pal.CardBg, pal.PrimaryInk, pal.SecondaryInk };
             await File.WriteAllTextAsync(tmpThemeJson, JsonSerializer.Serialize(palDto, opts), Encoding.UTF8);
 
-            string cliArgs = string.Format("\"{0}\" gen \"{1}\" \"{2}\" \"{3}\" {4} {5} --native --theme \"{6}\"", dwinKitDll, tmpJson, regsPath, outSetDir, w, h, tmpThemeJson);
+            string cliArgs = File.Exists(dwinKitExe) ? string.Format("gen \"{0}\" \"{1}\" \"{2}\" {3} {4} --native --theme \"{5}\"", tmpJson, regsPath, outSetDir, w, h, tmpThemeJson) : string.Format("\"{0}\" gen \"{1}\" \"{2}\" \"{3}\" {4} {5} --native --theme \"{6}\"", dwinKitDll, tmpJson, regsPath, outSetDir, w, h, tmpThemeJson);
 
             var res = await Task.Run(() =>
             {

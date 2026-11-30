@@ -1,0 +1,199 @@
+{
+  "nodes": [
+    {
+      "softKeys": {
+        "Tab1": {
+          "style": "Active",
+          "label": "ALL 13 PRIMITIVES"
+        },
+        "Tab2": {
+          "style": "Default",
+          "label": "MODE: {NetState:OK/LOW/HIGH}"
+        }
+      },
+      "id": "primitives_all",
+      "layout": {
+        "rows": 4,
+        "widgets": [
+          {
+            "parameters": {
+              "Align": "Left",
+              "FontSize": "14",
+              "Text": "1. Basic.Text\nStatic Text Block\n(Align=Left)",
+              "Color": "#E2E8F0"
+            },
+            "row": 0,
+            "widgetType": "Basic.Text",
+            "col": 0
+          },
+          {
+            "parameters": {
+              "States": "OK, LOW, HIGH, OPEN",
+              "Var": "NetState",
+              "Label": "2. Basic.TagText"
+            },
+            "row": 0,
+            "widgetType": "Basic.TagText",
+            "col": 1
+          },
+          {
+            "parameters": {
+              "Bit": "0",
+              "Var": "OhmStatus",
+              "Label": "3. Basic.BitIcon"
+            },
+            "row": 0,
+            "widgetType": "Basic.BitIcon",
+            "col": 2
+          },
+          {
+            "parameters": {
+              "States": "AUTO 20A, FINE 2A, OVLD",
+              "Var": "AmpRange",
+              "Label": "4. Basic.IconVar"
+            },
+            "row": 0,
+            "widgetType": "Basic.IconVar",
+            "col": 3
+          },
+          {
+            "parameters": {
+              "IntDigits": "3",
+              "Var": "Voltage",
+              "Label": "5. ArtisticVar",
+              "Unit": "V",
+              "FracDigits": "2"
+            },
+            "row": 1,
+            "widgetType": "Basic.ArtisticVar",
+            "col": 0
+          },
+          {
+            "parameters": {
+              "Var": "UmaxLimit",
+              "Step": "5",
+              "Max": "300",
+              "Min": "100",
+              "Unit": "V",
+              "Label": "6. SpinBox (+/-)"
+            },
+            "row": 1,
+            "widgetType": "Basic.SpinBox",
+            "col": 1
+          },
+          {
+            "parameters": {
+              "Var": "ImaxLimit",
+              "Max": "20",
+              "Min": "0",
+              "Unit": "A",
+              "FracDigits": "2",
+              "Label": "7. NumInput"
+            },
+            "row": 1,
+            "widgetType": "Basic.NumInput",
+            "col": 2
+          },
+          {
+            "parameters": {
+              "Style": "Accent",
+              "Param": "UmaxLimit:5",
+              "Label": "8. Button\n(+5V Umax)",
+              "Action": "StepTag"
+            },
+            "row": 1,
+            "widgetType": "Basic.Button",
+            "col": 3
+          },
+          {
+            "parameters": {
+              "Max": "300",
+              "Min": "0",
+              "Var": "Voltage",
+              "Label": "9. Gauge",
+              "Unit": "V"
+            },
+            "row": 2,
+            "widgetType": "Basic.Gauge",
+            "col": 0
+          },
+          {
+            "parameters": {
+              "Var": "Current",
+              "Max": "20",
+              "Min": "0",
+              "Unit": "A",
+              "AngleEnd": "135",
+              "Label": "10. Dial 0x5A06",
+              "AngleStart": "-135"
+            },
+            "row": 2,
+            "widgetType": "Basic.Dial",
+            "col": 1
+          },
+          {
+            "parameters": {
+              "Max": "100",
+              "Var": "Backlight",
+              "Label": "11. Progress"
+            },
+            "row": 2,
+            "widgetType": "Basic.Progress",
+            "col": 2
+          },
+          {
+            "parameters": {
+              "Max": "300",
+              "Var": "PsuVoltageSet",
+              "Label": "12. DragSlider",
+              "Min": "0"
+            },
+            "row": 2,
+            "widgetType": "Basic.DragSlider",
+            "col": 3
+          },
+          {
+            "parameters": {
+              "Channel": "0",
+              "Label": "13. Curve 0x5A20"
+            },
+            "row": 3,
+            "widgetType": "Basic.Curve",
+            "col": 0
+          },
+          {
+            "parameters": {
+              "Speed": "3",
+              "Text": "DWIN 0x5A07 Scroll Text - All Primitives Test!"
+            },
+            "row": 3,
+            "widgetType": "Basic.ScrollText",
+            "col": 1
+          },
+          {
+            "parameters": {
+              "Format": "dd.MM.yyyy HH:mm:ss"
+            },
+            "row": 3,
+            "widgetType": "Basic.Clock",
+            "col": 2
+          },
+          {
+            "parameters": {
+              "Var": "Voltage",
+              "Text": "https://github.com"
+            },
+            "row": 3,
+            "widgetType": "Basic.QrCode",
+            "col": 3
+          }
+        ],
+        "columns": 4,
+        "mode": "Grid"
+      },
+      "title": "DWIN DGUS II - All 13 Basic Primitives (1024x600)"
+    }
+  ],
+  "initialNodeId": "primitives_all",
+  "deviceName": "DUItDGUSc Primitives Test"
+}

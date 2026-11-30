@@ -43,5 +43,5 @@ public static class SpriteLib40
         IclFile.Write(path, items);
     }
 
-    public static byte[] Jpeg(SKBitmap bmp) => DwinJpegEncoder.Encode(bmp, 92);
+    public static byte[] Jpeg(SKBitmap bmp) => DwinJpegEncoder.Encode(bmp, 98);
 }

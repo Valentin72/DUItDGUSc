@@ -162,7 +162,7 @@ internal static class Program
             SetPropOrField(cfgObj, "VarType", (byte)(nDot > 0 ? 5 : 1));
             SetPropOrField(cfgObj, "TxtAlign", (byte)0);
             SetPropOrField(cfgObj, "BackMode", (byte)0);
-            SetPropOrField(cfgObj, "ICONLight", (byte)0);
+            SetPropOrField(cfgObj, "ICONLight", (byte)0); SetPropOrField(cfgObj, "Color", ExtractColor565(details)); SetPropOrField(cfgObj, "TextColor", "FFFF");
         }
 		else if (kind == "IconVar")
 		{
@@ -243,7 +243,7 @@ internal static class Program
             InitShowBase(cfgObj, pageId, tag);
             SetPropOrField(cfgObj, "Var_Position", MakeCpoint(asm, x1, y1));
             SetPropOrField(cfgObj, "Color", ExtractColor565(details));
-            SetPropOrField(cfgObj, "FontSize", (byte)16);
+            SetPropOrField(cfgObj, "TextColor", "FFFF"); SetPropOrField(cfgObj, "Text_Color", "FFFF"); SetPropOrField(cfgObj, "FontSize", (byte)16);
             SetPropOrField(cfgObj, "String_Uint", "Y-M-D H:M:S");
         }
         else if (kind == "DataInput")

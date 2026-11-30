@@ -1,5 +1,5 @@
 @echo off
 cd /d "%~dp0"
-start "UISeeker Sim" cmd /c run_sim.bat
+start "DUItDGUSc Modbus Sim" cmd /c run_sim.bat
 timeout /t 2 /nobreak >nul
-start "UISeeker UI" cmd /c run_ui.bat
+start "DUItDGUSc Studio" cmd /c run_ui.bat

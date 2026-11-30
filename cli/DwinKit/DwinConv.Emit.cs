@@ -16,7 +16,6 @@ public sealed partial class DwinConv
             var bodyR = Body(node);
             DrawBox(cv, bodyR.X1 - 2, bodyR.Y1 - 2, bodyR.X2 + 2, bodyR.Y2 + 2, Theme.ScreenBg, Theme.ScreenBorder, 1.8f);
             DrawBox(cv, 8, 8, Width - 8, 8 + TopH, Theme.HeaderBg, Theme.HeaderBorder, 2f);
-            DrawText(cv, "U сети = 230 В", 16, 8, 220, 8 + TopH, Theme.PrimaryInk, Small ? 9.5f : 12.5f, true, left: true);
             DrawText(cv, node.Title.Replace("\n", " "), 220, 8, Width - 180, 8 + TopH, Theme.HeaderTitle, Small ? 11f : 14.5f, true, left: false);
             DrawText(cv, DateTime.Now.ToString("dd.MM.yyyy  HH:mm"), Width - 180, 8, Width - 14, 8 + TopH, Theme.PrimaryInk, Small ? 9f : 11.5f, false, left: false);
             Widgets(node, pid, show, touch, cv);
@@ -103,7 +102,7 @@ public sealed partial class DwinConv
         float lh = size + 2.2f, y = y1 + ((y2 - y1) - lines.Length * lh) / 2f + size * 0.85f;
         float x = left ? x1 + 6 : (x1 + x2) / 2f;
         foreach (var ln in lines)
-        { c.DrawText(ln.Replace("\u25C0", "<").Replace("◀", "<"), x, y, left ? SKTextAlign.Left : SKTextAlign.Center, fnt, p); y += lh; }
+        { c.DrawText(ln.Replace("\u25C0", "<").Replace("\u25B6", ">").Replace("◀", "<").Replace("\u25B6", ">").Replace("▶", ">"), x, y, left ? SKTextAlign.Left : SKTextAlign.Center, fnt, p); y += lh; }
     }
 
     private bool _hasNumInput;
