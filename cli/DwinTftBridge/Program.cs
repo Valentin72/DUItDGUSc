@@ -193,6 +193,17 @@ internal static class Program
 			SetPropOrField(cfgObj, "Icon_lib", lib);
 			SetPropOrField(cfgObj, "Lib_Id", lib);
 		}
+        else if (kind == "Slider")
+        {
+            SetField(rectObj, "_13Type", 102);
+            Type t = asm.GetType("BizDraw.ConfigShow.SlideShow") ?? asm.GetType("BizDraw.ConfigShow.DataTextShow")!;
+            cfgObj = Activator.CreateInstance(t)!;
+            InitShowBase(cfgObj, pageId, tag);
+            SetPropOrField(cfgObj, "Var_Point", vp);
+            SetField(cfgObj, "_VarStrPoint", vp.ToString("X4"));
+            SetPropOrField(cfgObj, "Var_Position", MakeCpoint(asm, x1, y1));
+            SetPropOrField(cfgObj, "Icon_lib", (byte)40);
+        }
         else if (kind == "Curve")
         {
             SetField(rectObj, "_13Type", 110);

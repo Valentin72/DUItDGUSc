@@ -21,7 +21,7 @@ public sealed partial class DwinConv
                 DrawText(cv, roots.ElementAt(ti).Title, r.X1, r.Y1, r.X2, r.Y2, isCur ? Theme.CardBg : Theme.PrimaryInk, 8.5f * uiScale, true);
                 continue;
             }
-            if (!node.SoftKeys.TryGetValue(key, out var sk) || string.IsNullOrWhiteSpace(sk.Label))
+            if (!node.SoftKeys.TryGetValue(key, out var sk) || string.IsNullOrWhiteSpace(sk.Label.Replace("\u25B6", ">").Replace("\u25C0", "<")))
                 continue;
 
             string st = sk.Style?.ToString() ?? "";
@@ -41,7 +41,7 @@ public sealed partial class DwinConv
                 }
                 continue;
             }
-            string lblClean = sk.Label.Replace("\\N", "\n").Replace("\\n", "\n");
+            string lblClean = sk.Label.Replace("\u25B6", ">").Replace("\u25C0", "<").Replace("\\N", "\n").Replace("\\n", "\n");
             DrawWrappedText(cv, lblClean, r.X1 + 2, r.Y1 + 2, r.X2 - 2, r.Y2 - 2, fg, (lblClean.Length > 24 ? 7.2f : 8.5f) * uiScale, true);
             if (!string.IsNullOrWhiteSpace(sk.NavigateTo))
             {
