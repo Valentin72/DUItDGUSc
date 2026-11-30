@@ -75,7 +75,7 @@ namespace Duit.Windows
 
                     var psi = new ProcessStartInfo
                     {
-                        FileName = "dotnet",
+                        FileName = File.Exists(dwinKitExe) ? dwinKitExe : "dotnet",
                         Arguments = cliArgs,
                         WorkingDirectory = root,
                         UseShellExecute = false,
