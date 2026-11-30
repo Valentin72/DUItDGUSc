@@ -1,120 +1,120 @@
 {
   "nodes": [
     {
-      "softKeys": {
-        "Tab1": {
-          "style": "Active",
-          "label": "06_button.json"
-        }
-      },
       "id": "test_main",
-      "title": "06. STRESS TEST: Basic.Button",
       "layout": {
+        "columns": 3,
         "widgets": [
           {
-            "row": 2,
-            "col": 0,
-            "widgetType": "Basic.TagText",
             "parameters": {
+              "Format": "F1",
               "Var": "UmaxLimit",
-              "Label": "UmaxLimit (V)",
               "Unit": "V",
-              "Format": "F1"
-            }
+              "Label": "UmaxLimit (V)"
+            },
+            "col": 0,
+            "widgetType": "Basic.TagText",
+            "row": 2
           },
           {
-            "row": 2,
-            "col": 1,
-            "widgetType": "Basic.TagText",
             "parameters": {
-              "Var": "PsuEnabled",
               "States": "OFF (0), ON (1)",
+              "Var": "PsuEnabled",
               "Label": "PsuEnabled"
-            }
+            },
+            "col": 1,
+            "widgetType": "Basic.TagText",
+            "row": 2
           },
           {
-            "row": 2,
+            "parameters": {
+              "States": "AUTO (0), FINE (1), OVLD (2)",
+              "Var": "AmpRange",
+              "Label": "AmpRange"
+            },
             "col": 2,
             "widgetType": "Basic.TagText",
-            "parameters": {
-              "Var": "AmpRange",
-              "States": "AUTO (0), FINE (1), OVLD (2)",
-              "Label": "AmpRange"
-            }
+            "row": 2
           },
           {
-            "row": 0,
-            "col": 0,
-            "widgetType": "Basic.Button",
             "parameters": {
-              "Style": "Accent",
+              "Action": "StepTag",
               "Param": "UmaxLimit:5",
-              "Label": "StepTag +5V",
-              "Action": "StepTag"
-            }
-          },
-          {
-            "row": 0,
-            "col": 1,
-            "widgetType": "Basic.Button",
-            "parameters": {
-              "Style": "Default",
-              "Param": "UmaxLimit:-5",
-              "Label": "StepTag -5V",
-              "Action": "StepTag"
-            }
-          },
-          {
-            "row": 0,
-            "col": 2,
-            "widgetType": "Basic.Button",
-            "parameters": {
-              "Style": "Active",
-              "Param": "PsuEnabled",
-              "Label": "ToggleTag (0/1)",
-              "Action": "ToggleTag"
-            }
-          },
-          {
-            "row": 1,
+              "Style": "Accent",
+              "Label": "StepTag +5V"
+            },
             "col": 0,
             "widgetType": "Basic.Button",
-            "parameters": {
-              "Style": "Default",
-              "Param": "AmpRange:3",
-              "Label": "CycleTag (3 modes)",
-              "Action": "CycleTag"
-            }
+            "row": 0
           },
           {
-            "row": 1,
+            "parameters": {
+              "Action": "StepTag",
+              "Param": "UmaxLimit:-5",
+              "Style": "Default",
+              "Label": "StepTag -5V"
+            },
             "col": 1,
             "widgetType": "Basic.Button",
-            "parameters": {
-              "Style": "Accent",
-              "Param": "UmaxLimit=230",
-              "Label": "SetTag Umax=230",
-              "Action": "SetTag"
-            }
+            "row": 0
           },
           {
-            "row": 1,
+            "parameters": {
+              "Action": "ToggleTag",
+              "Param": "PsuEnabled",
+              "Style": "Active",
+              "Label": "ToggleTag (0/1)"
+            },
             "col": 2,
             "widgetType": "Basic.Button",
+            "row": 0
+          },
+          {
             "parameters": {
-              "Style": "Danger",
+              "Action": "CycleTag",
+              "Param": "AmpRange:3",
+              "Style": "Default",
+              "Label": "CycleTag (3 modes)"
+            },
+            "col": 0,
+            "widgetType": "Basic.Button",
+            "row": 1
+          },
+          {
+            "parameters": {
+              "Action": "SetTag",
+              "Param": "UmaxLimit=230",
+              "Style": "Accent",
+              "Label": "SetTag Umax=230"
+            },
+            "col": 1,
+            "widgetType": "Basic.Button",
+            "row": 1
+          },
+          {
+            "parameters": {
+              "Action": "SetTag",
               "Param": "PsuEnabled=0",
-              "Label": "EMERGENCY STOP",
-              "Action": "SetTag"
-            }
+              "Style": "Danger",
+              "Label": "EMERGENCY STOP"
+            },
+            "col": 2,
+            "widgetType": "Basic.Button",
+            "row": 1
           }
         ],
-        "mode": "Grid",
         "rows": 3,
-        "columns": 3
-      }
+        "mode": "Grid"
+      },
+      "softKeys": {
+        "Tab1": {
+          "label": "06_button.json",
+          "style": "Active"
+        }
+      },
+      "title": "06. STRESS TEST: Basic.Button"
     }
   ],
-  "deviceName": "06_button.json",
-  "initialNodeId": "test_main"
+  "initialNodeId": "test_main",
+  "deviceName": "06_button.json"
 }

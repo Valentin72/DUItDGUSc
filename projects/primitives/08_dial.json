@@ -1,105 +1,105 @@
 {
   "nodes": [
     {
-      "softKeys": {
-        "Tab1": {
-          "style": "Active",
-          "label": "08_dial.json"
-        }
-      },
       "id": "test_main",
-      "title": "08. STRESS TEST: Basic.Dial (0x5A06)",
       "layout": {
+        "columns": 2,
         "widgets": [
           {
-            "row": 2,
-            "col": 0,
-            "widgetType": "Basic.SpinBox",
             "parameters": {
-              "Min": "0",
-              "Var": "Voltage",
               "Unit": "V",
+              "Step": "30",
+              "Var": "Voltage",
+              "Max": "300",
               "Label": "ROTATE VOLTAGE DIAL (0..300V)",
-              "Max": "300",
-              "Step": "30"
-            }
+              "Min": "0"
+            },
+            "col": 0,
+            "widgetType": "Basic.SpinBox",
+            "row": 2
           },
           {
-            "row": 2,
+            "parameters": {
+              "Unit": "A",
+              "Step": "2",
+              "Var": "Current",
+              "Max": "20",
+              "Label": "ROTATE CURRENT DIAL (0..20A)",
+              "Min": "0"
+            },
             "col": 1,
             "widgetType": "Basic.SpinBox",
-            "parameters": {
-              "Min": "0",
-              "Var": "Current",
-              "Unit": "A",
-              "Label": "ROTATE CURRENT DIAL (0..20A)",
-              "Max": "20",
-              "Step": "2"
-            }
+            "row": 2
           },
           {
-            "row": 0,
-            "col": 0,
-            "widgetType": "Basic.Dial",
             "parameters": {
-              "Min": "0",
-              "Var": "Voltage",
+              "AngleStart": "-90",
               "Unit": "V",
+              "Var": "Voltage",
               "AngleEnd": "90",
-              "Label": "Sweep -90..+90",
               "Max": "300",
-              "AngleStart": "-90"
-            }
-          },
-          {
-            "row": 0,
-            "col": 1,
-            "widgetType": "Basic.Dial",
-            "parameters": {
-              "Min": "0",
-              "Var": "Current",
-              "Unit": "A",
-              "AngleEnd": "135",
-              "Label": "Sweep -135..+135",
-              "Max": "20",
-              "AngleStart": "-135"
-            }
-          },
-          {
-            "row": 1,
+              "Label": "Sweep -90..+90",
+              "Min": "0"
+            },
             "col": 0,
             "widgetType": "Basic.Dial",
-            "parameters": {
-              "Min": "0",
-              "Var": "Backlight",
-              "Unit": "%",
-              "AngleEnd": "180",
-              "Label": "Sweep 0..180",
-              "Max": "100",
-              "AngleStart": "0"
-            }
+            "row": 0
           },
           {
-            "row": 1,
+            "parameters": {
+              "AngleStart": "-135",
+              "Unit": "A",
+              "Var": "Current",
+              "AngleEnd": "135",
+              "Max": "20",
+              "Label": "Sweep -135..+135",
+              "Min": "0"
+            },
             "col": 1,
             "widgetType": "Basic.Dial",
+            "row": 0
+          },
+          {
             "parameters": {
-              "Min": "45",
-              "Var": "Frequency",
+              "AngleStart": "0",
+              "Unit": "%",
+              "Var": "Backlight",
+              "AngleEnd": "180",
+              "Max": "100",
+              "Label": "Sweep 0..180",
+              "Min": "0"
+            },
+            "col": 0,
+            "widgetType": "Basic.Dial",
+            "row": 1
+          },
+          {
+            "parameters": {
+              "AngleStart": "-150",
               "Unit": "Hz",
+              "Var": "Frequency",
               "AngleEnd": "150",
-              "Label": "Sweep -150..+150",
               "Max": "65",
-              "AngleStart": "-150"
-            }
+              "Label": "Sweep -150..+150",
+              "Min": "45"
+            },
+            "col": 1,
+            "widgetType": "Basic.Dial",
+            "row": 1
           }
         ],
-        "mode": "Grid",
         "rows": 3,
-        "columns": 2
-      }
+        "mode": "Grid"
+      },
+      "softKeys": {
+        "Tab1": {
+          "label": "08_dial.json",
+          "style": "Active"
+        }
+      },
+      "title": "08. STRESS TEST: Basic.Dial (0x5A06)"
     }
   ],
-  "deviceName": "08_dial.json",
-  "initialNodeId": "test_main"
+  "initialNodeId": "test_main",
+  "deviceName": "08_dial.json"
 }

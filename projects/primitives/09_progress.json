@@ -1,92 +1,92 @@
 {
   "nodes": [
     {
-      "softKeys": {
-        "Tab1": {
-          "style": "Active",
-          "label": "09_progress.json"
-        }
-      },
       "id": "test_main",
-      "title": "09. STRESS TEST: Basic.Progress (0x5A02)",
       "layout": {
+        "columns": 2,
         "widgets": [
           {
-            "row": 3,
+            "parameters": {
+              "FracDigits": "0",
+              "Unit": "%",
+              "Step": "10",
+              "Var": "Backlight",
+              "Max": "100",
+              "Label": "SET BACKLIGHT (0..100%)",
+              "Min": "0"
+            },
             "col": 0,
             "widgetType": "Basic.SpinBox",
-            "parameters": {
-              "Min": "0",
-              "Var": "Backlight",
-              "Unit": "%",
-              "FracDigits": "0",
-              "Label": "SET BACKLIGHT (0..100%)",
-              "Max": "100",
-              "Step": "10"
-            }
+            "row": 3
           },
           {
-            "row": 3,
+            "parameters": {
+              "Unit": "V",
+              "Step": "30",
+              "Var": "Voltage",
+              "Max": "300",
+              "Label": "SET VOLTAGE (0..300V)",
+              "Min": "0"
+            },
             "col": 1,
             "widgetType": "Basic.SpinBox",
-            "parameters": {
-              "Min": "0",
-              "Var": "Voltage",
-              "Unit": "V",
-              "Label": "SET VOLTAGE (0..300V)",
-              "Max": "300",
-              "Step": "30"
-            }
+            "row": 3
           },
           {
-            "row": 0,
-            "col": 0,
-            "widgetType": "Basic.Progress",
             "parameters": {
               "Var": "Backlight",
               "Max": "100",
               "Label": "Backlight 0..100%"
-            }
+            },
+            "col": 0,
+            "widgetType": "Basic.Progress",
+            "row": 0
           },
           {
-            "row": 0,
-            "col": 1,
-            "widgetType": "Basic.Progress",
             "parameters": {
               "Var": "Current",
               "Max": "20",
               "Label": "Current 0..20A"
-            }
+            },
+            "col": 1,
+            "widgetType": "Basic.Progress",
+            "row": 0
           },
           {
-            "row": 1,
+            "colSpan": 2,
             "col": 0,
+            "widgetType": "Basic.Progress",
+            "row": 1,
             "parameters": {
               "Var": "Voltage",
               "Max": "300",
               "Label": "WIDE VOLTAGE BAR (0..300V)"
-            },
-            "widgetType": "Basic.Progress",
-            "colSpan": 2
+            }
           },
           {
-            "row": 2,
+            "colSpan": 2,
             "col": 0,
+            "widgetType": "Basic.Progress",
+            "row": 2,
             "parameters": {
               "Var": "PsuVoltageSet",
               "Max": "250",
               "Label": "WIDE POWER SET BAR (0..250V)"
-            },
-            "widgetType": "Basic.Progress",
-            "colSpan": 2
+            }
           }
         ],
-        "mode": "Grid",
         "rows": 4,
-        "columns": 2
-      }
+        "mode": "Grid"
+      },
+      "softKeys": {
+        "Tab1": {
+          "label": "09_progress.json",
+          "style": "Active"
+        }
+      },
+      "title": "09. STRESS TEST: Basic.Progress (0x5A02)"
     }
   ],
-  "deviceName": "09_progress.json",
-  "initialNodeId": "test_main"
+  "initialNodeId": "test_main",
+  "deviceName": "09_progress.json"
 }

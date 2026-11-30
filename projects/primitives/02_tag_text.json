@@ -1,87 +1,87 @@
 {
   "nodes": [
     {
-      "softKeys": {
-        "Tab1": {
-          "style": "Active",
-          "label": "02_tag_text.json"
-        }
-      },
       "id": "test_main",
-      "title": "02. STRESS TEST: Basic.TagText",
       "layout": {
+        "columns": 3,
         "widgets": [
           {
-            "row": 0,
-            "col": 0,
-            "widgetType": "Basic.TagText",
             "parameters": {
-              "Var": "NetState",
               "States": "READY, RUN, FAULT, PAUSE",
+              "Var": "NetState",
               "Label": "NetState (States)"
-            }
-          },
-          {
-            "row": 0,
-            "col": 1,
-            "widgetType": "Basic.TagText",
-            "parameters": {
-              "Var": "AmpRange",
-              "States": "AUTO 20A, FINE 2A, OVLD",
-              "Label": "AmpRange (States)"
-            }
-          },
-          {
-            "row": 0,
-            "col": 2,
-            "widgetType": "Basic.TagText",
-            "parameters": {
-              "Var": "Voltage",
-              "Label": "Voltage (F0)",
-              "Unit": "V",
-              "Format": "F0"
-            }
-          },
-          {
-            "row": 1,
+            },
             "col": 0,
             "widgetType": "Basic.TagText",
-            "parameters": {
-              "Var": "Voltage",
-              "Label": "Voltage (F1)",
-              "Unit": "V",
-              "Format": "F1"
-            }
+            "row": 0
           },
           {
-            "row": 1,
+            "parameters": {
+              "States": "AUTO 20A, FINE 2A, OVLD",
+              "Var": "AmpRange",
+              "Label": "AmpRange (States)"
+            },
             "col": 1,
             "widgetType": "Basic.TagText",
-            "parameters": {
-              "Var": "Current",
-              "Label": "Current (F2)",
-              "Unit": "A",
-              "Format": "F2"
-            }
+            "row": 0
           },
           {
-            "row": 1,
+            "parameters": {
+              "Format": "F0",
+              "Var": "Voltage",
+              "Unit": "V",
+              "Label": "Voltage (F0)"
+            },
             "col": 2,
             "widgetType": "Basic.TagText",
+            "row": 0
+          },
+          {
             "parameters": {
+              "Format": "F1",
+              "Var": "Voltage",
+              "Unit": "V",
+              "Label": "Voltage (F1)"
+            },
+            "col": 0,
+            "widgetType": "Basic.TagText",
+            "row": 1
+          },
+          {
+            "parameters": {
+              "Format": "F2",
+              "Var": "Current",
+              "Unit": "A",
+              "Label": "Current (F2)"
+            },
+            "col": 1,
+            "widgetType": "Basic.TagText",
+            "row": 1
+          },
+          {
+            "parameters": {
+              "Format": "F3",
               "Var": "Frequency",
-              "Label": "Frequency (F3)",
               "Unit": "Hz",
-              "Format": "F3"
-            }
+              "Label": "Frequency (F3)"
+            },
+            "col": 2,
+            "widgetType": "Basic.TagText",
+            "row": 1
           }
         ],
-        "mode": "Grid",
         "rows": 2,
-        "columns": 3
-      }
+        "mode": "Grid"
+      },
+      "softKeys": {
+        "Tab1": {
+          "label": "02_tag_text.json",
+          "style": "Active"
+        }
+      },
+      "title": "02. STRESS TEST: Basic.TagText"
     }
   ],
-  "deviceName": "02_tag_text.json",
-  "initialNodeId": "test_main"
+  "initialNodeId": "test_main",
+  "deviceName": "02_tag_text.json"
 }

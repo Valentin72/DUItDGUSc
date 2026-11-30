@@ -1,79 +1,79 @@
 {
   "nodes": [
     {
-      "softKeys": {
-        "Tab1": {
-          "style": "Active",
-          "label": "01_text.json"
-        }
-      },
       "id": "test_main",
-      "title": "01. STRESS TEST: Basic.Text",
       "layout": {
+        "columns": 3,
         "widgets": [
           {
-            "row": 0,
-            "col": 0,
-            "widgetType": "Basic.Text",
             "parameters": {
               "Align": "Left",
-              "Text": "Align=Left\nLine 2\nLine 3",
               "FontSize": "14",
-              "Color": "#0F172A"
-            }
-          },
-          {
-            "row": 0,
-            "col": 1,
-            "widgetType": "Basic.Text",
-            "parameters": {
-              "Align": "Center",
-              "Text": "Align=Center\nDefault Card",
-              "FontSize": "14",
-              "Color": "#B45309"
-            }
-          },
-          {
-            "row": 0,
-            "col": 2,
-            "widgetType": "Basic.Text",
-            "parameters": {
-              "Align": "Right",
-              "Text": "Align=Right\nRight Edge",
-              "FontSize": "14",
-              "Color": "#0369A1"
-            }
-          },
-          {
-            "row": 1,
+              "Color": "#0F172A",
+              "Text": "Align=Left\nLine 2\nLine 3"
+            },
             "col": 0,
             "widgetType": "Basic.Text",
-            "parameters": {
-              "Text": "Border=0 (Transparent)",
-              "Border": "0",
-              "FontSize": "16",
-              "Color": "#15803D"
-            }
+            "row": 0
           },
           {
-            "row": 1,
-            "col": 1,
             "parameters": {
               "Align": "Center",
-              "Text": "WIDE HEADER (ColSpan=2, FontSize=20)",
-              "FontSize": "20",
-              "Color": "#1E293B"
+              "FontSize": "14",
+              "Color": "#B45309",
+              "Text": "Align=Center\nDefault Card"
             },
+            "col": 1,
             "widgetType": "Basic.Text",
-            "colSpan": 2
+            "row": 0
+          },
+          {
+            "parameters": {
+              "Align": "Right",
+              "FontSize": "14",
+              "Color": "#0369A1",
+              "Text": "Align=Right\nRight Edge"
+            },
+            "col": 2,
+            "widgetType": "Basic.Text",
+            "row": 0
+          },
+          {
+            "parameters": {
+              "Color": "#15803D",
+              "FontSize": "16",
+              "Text": "Border=0 (Transparent)",
+              "Border": "0"
+            },
+            "col": 0,
+            "widgetType": "Basic.Text",
+            "row": 1
+          },
+          {
+            "colSpan": 2,
+            "col": 1,
+            "widgetType": "Basic.Text",
+            "row": 1,
+            "parameters": {
+              "Align": "Center",
+              "FontSize": "20",
+              "Color": "#1E293B",
+              "Text": "WIDE HEADER (ColSpan=2, FontSize=20)"
+            }
           }
         ],
-        "mode": "Grid",
         "rows": 2,
-        "columns": 3
-      }
+        "mode": "Grid"
+      },
+      "softKeys": {
+        "Tab1": {
+          "label": "01_text.json",
+          "style": "Active"
+        }
+      },
+      "title": "01. STRESS TEST: Basic.Text"
     }
   ],
-  "deviceName": "01_text.json",
-  "initialNodeId": "test_main"
+  "initialNodeId": "test_main",
+  "deviceName": "01_text.json"
 }
