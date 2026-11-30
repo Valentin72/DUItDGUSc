@@ -1,67 +1,6 @@
 {
   "nodes": [
     {
-      "layout": {
-        "rows": 2,
-        "columns": 2,
-        "widgets": [
-          {
-            "parameters": {
-              "Unit": "V",
-              "Min": "100",
-              "Step": "10",
-              "Label": "Umax (Step 10)",
-              "Var": "UmaxLimit",
-              "Max": "300"
-            },
-            "row": 0,
-            "col": 0,
-            "widgetType": "Basic.SpinBox"
-          },
-          {
-            "parameters": {
-              "Unit": "A",
-              "FracDigits": "1",
-              "Min": "1",
-              "Step": "0.5",
-              "Label": "Imax (Step 0.5)",
-              "Var": "ImaxLimit",
-              "Max": "20"
-            },
-            "row": 0,
-            "col": 1,
-            "widgetType": "Basic.SpinBox"
-          },
-          {
-            "parameters": {
-              "Unit": "%",
-              "FracDigits": "0",
-              "Min": "10",
-              "Step": "5",
-              "Label": "Backlight (Step 5)",
-              "Var": "Backlight",
-              "Max": "100"
-            },
-            "row": 1,
-            "col": 0,
-            "widgetType": "Basic.SpinBox"
-          },
-          {
-            "parameters": {
-              "Unit": "V",
-              "Min": "0",
-              "Step": "1",
-              "Label": "PsuSet (Step 1)",
-              "Var": "PsuVoltageSet",
-              "Max": "250"
-            },
-            "row": 1,
-            "col": 1,
-            "widgetType": "Basic.SpinBox"
-          }
-        ],
-        "mode": "Grid"
-      },
       "softKeys": {
         "Tab1": {
           "style": "Active",
@@ -69,9 +8,70 @@
         }
       },
       "id": "test_main",
-      "title": "04. STRESS TEST: Basic.SpinBox"
+      "title": "04. STRESS TEST: Basic.SpinBox",
+      "layout": {
+        "widgets": [
+          {
+            "row": 0,
+            "col": 0,
+            "widgetType": "Basic.SpinBox",
+            "parameters": {
+              "Min": "100",
+              "Var": "UmaxLimit",
+              "Unit": "V",
+              "Label": "Umax (Step 10)",
+              "Max": "300",
+              "Step": "10"
+            }
+          },
+          {
+            "row": 0,
+            "col": 1,
+            "widgetType": "Basic.SpinBox",
+            "parameters": {
+              "Min": "1",
+              "Var": "ImaxLimit",
+              "Unit": "A",
+              "FracDigits": "1",
+              "Label": "Imax (Step 0.5)",
+              "Max": "20",
+              "Step": "0.5"
+            }
+          },
+          {
+            "row": 1,
+            "col": 0,
+            "widgetType": "Basic.SpinBox",
+            "parameters": {
+              "Min": "10",
+              "Var": "Backlight",
+              "Unit": "%",
+              "FracDigits": "0",
+              "Label": "Backlight (Step 5)",
+              "Max": "100",
+              "Step": "5"
+            }
+          },
+          {
+            "row": 1,
+            "col": 1,
+            "widgetType": "Basic.SpinBox",
+            "parameters": {
+              "Min": "0",
+              "Var": "PsuVoltageSet",
+              "Unit": "V",
+              "Label": "PsuSet (Step 1)",
+              "Max": "250",
+              "Step": "1"
+            }
+          }
+        ],
+        "mode": "Grid",
+        "rows": 2,
+        "columns": 2
+      }
     }
   ],
-  "initialNodeId": "test_main",
-  "deviceName": "04_spinbox.json"
+  "deviceName": "04_spinbox.json",
+  "initialNodeId": "test_main"
 }

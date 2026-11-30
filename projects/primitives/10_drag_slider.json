@@ -1,47 +1,6 @@
 {
   "nodes": [
     {
-      "layout": {
-        "rows": 2,
-        "columns": 2,
-        "widgets": [
-          {
-            "parameters": {
-              "Max": "300",
-              "Label": "Voltage Set (0..300V)",
-              "Var": "PsuVoltageSet",
-              "Min": "0"
-            },
-            "row": 0,
-            "col": 0,
-            "widgetType": "Basic.DragSlider"
-          },
-          {
-            "parameters": {
-              "Max": "250",
-              "Label": "Offset Range (50..250V)",
-              "Var": "UmaxLimit",
-              "Min": "50"
-            },
-            "row": 0,
-            "col": 1,
-            "widgetType": "Basic.DragSlider"
-          },
-          {
-            "colSpan": 2,
-            "row": 1,
-            "parameters": {
-              "Max": "100",
-              "Label": "FULL WIDTH BRIGHTNESS SLIDER (10..100%)",
-              "Var": "Backlight",
-              "Min": "10"
-            },
-            "col": 0,
-            "widgetType": "Basic.DragSlider"
-          }
-        ],
-        "mode": "Grid"
-      },
       "softKeys": {
         "Tab1": {
           "style": "Active",
@@ -49,9 +8,50 @@
         }
       },
       "id": "test_main",
-      "title": "10. STRESS TEST: Basic.DragSlider (0x5A02+0xFE03)"
+      "title": "10. STRESS TEST: Basic.DragSlider (0x5A02+0xFE03)",
+      "layout": {
+        "widgets": [
+          {
+            "row": 0,
+            "col": 0,
+            "widgetType": "Basic.DragSlider",
+            "parameters": {
+              "Var": "PsuVoltageSet",
+              "Max": "300",
+              "Label": "Voltage Set (0..300V)",
+              "Min": "0"
+            }
+          },
+          {
+            "row": 0,
+            "col": 1,
+            "widgetType": "Basic.DragSlider",
+            "parameters": {
+              "Var": "UmaxLimit",
+              "Max": "250",
+              "Label": "Offset Range (50..250V)",
+              "Min": "50"
+            }
+          },
+          {
+            "row": 1,
+            "col": 0,
+            "parameters": {
+              "Var": "Backlight",
+              "Max": "100",
+              "Label": "FULL WIDTH BRIGHTNESS SLIDER (10..100%)",
+              "Min": "10"
+            },
+            "widgetType": "Basic.DragSlider",
+            "colSpan": 2
+          }
+        ],
+        "mode": "Grid",
+        "rows": 2,
+        "columns": 2
+      }
     }
   ],
-  "initialNodeId": "test_main",
-  "deviceName": "10_drag_slider.json"
+  "deviceName": "10_drag_slider.json",
+  "initialNodeId": "test_main"
 }

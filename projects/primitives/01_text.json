@@ -1,69 +1,6 @@
 {
   "nodes": [
     {
-      "layout": {
-        "rows": 2,
-        "columns": 3,
-        "widgets": [
-          {
-            "parameters": {
-              "FontSize": "14",
-              "Align": "Left",
-              "Text": "Align=Left\nLine 2\nLine 3",
-              "Color": "#0F172A"
-            },
-            "row": 0,
-            "col": 0,
-            "widgetType": "Basic.Text"
-          },
-          {
-            "parameters": {
-              "FontSize": "14",
-              "Align": "Center",
-              "Text": "Align=Center\nDefault Card",
-              "Color": "#B45309"
-            },
-            "row": 0,
-            "col": 1,
-            "widgetType": "Basic.Text"
-          },
-          {
-            "parameters": {
-              "FontSize": "14",
-              "Align": "Right",
-              "Text": "Align=Right\nRight Edge",
-              "Color": "#0369A1"
-            },
-            "row": 0,
-            "col": 2,
-            "widgetType": "Basic.Text"
-          },
-          {
-            "parameters": {
-              "Border": "0",
-              "FontSize": "16",
-              "Text": "Border=0 (Transparent)",
-              "Color": "#15803D"
-            },
-            "row": 1,
-            "col": 0,
-            "widgetType": "Basic.Text"
-          },
-          {
-            "colSpan": 2,
-            "row": 1,
-            "parameters": {
-              "FontSize": "20",
-              "Align": "Center",
-              "Text": "WIDE HEADER (ColSpan=2, FontSize=20)",
-              "Color": "#1E293B"
-            },
-            "col": 1,
-            "widgetType": "Basic.Text"
-          }
-        ],
-        "mode": "Grid"
-      },
       "softKeys": {
         "Tab1": {
           "style": "Active",
@@ -71,9 +8,72 @@
         }
       },
       "id": "test_main",
-      "title": "01. STRESS TEST: Basic.Text"
+      "title": "01. STRESS TEST: Basic.Text",
+      "layout": {
+        "widgets": [
+          {
+            "row": 0,
+            "col": 0,
+            "widgetType": "Basic.Text",
+            "parameters": {
+              "Align": "Left",
+              "Text": "Align=Left\nLine 2\nLine 3",
+              "FontSize": "14",
+              "Color": "#0F172A"
+            }
+          },
+          {
+            "row": 0,
+            "col": 1,
+            "widgetType": "Basic.Text",
+            "parameters": {
+              "Align": "Center",
+              "Text": "Align=Center\nDefault Card",
+              "FontSize": "14",
+              "Color": "#B45309"
+            }
+          },
+          {
+            "row": 0,
+            "col": 2,
+            "widgetType": "Basic.Text",
+            "parameters": {
+              "Align": "Right",
+              "Text": "Align=Right\nRight Edge",
+              "FontSize": "14",
+              "Color": "#0369A1"
+            }
+          },
+          {
+            "row": 1,
+            "col": 0,
+            "widgetType": "Basic.Text",
+            "parameters": {
+              "Text": "Border=0 (Transparent)",
+              "Border": "0",
+              "FontSize": "16",
+              "Color": "#15803D"
+            }
+          },
+          {
+            "row": 1,
+            "col": 1,
+            "parameters": {
+              "Align": "Center",
+              "Text": "WIDE HEADER (ColSpan=2, FontSize=20)",
+              "FontSize": "20",
+              "Color": "#1E293B"
+            },
+            "widgetType": "Basic.Text",
+            "colSpan": 2
+          }
+        ],
+        "mode": "Grid",
+        "rows": 2,
+        "columns": 3
+      }
     }
   ],
-  "initialNodeId": "test_main",
-  "deviceName": "01_text.json"
+  "deviceName": "01_text.json",
+  "initialNodeId": "test_main"
 }

@@ -1,78 +1,6 @@
 {
   "nodes": [
     {
-      "layout": {
-        "rows": 3,
-        "columns": 3,
-        "widgets": [
-          {
-            "colSpan": 2,
-            "row": 2,
-            "parameters": {
-              "Unit": "V",
-              "Min": "0",
-              "Step": "12.5",
-              "Label": "SET VOLTAGE (TEST)",
-              "Var": "Voltage",
-              "Max": "300"
-            },
-            "col": 0,
-            "widgetType": "Basic.SpinBox"
-          },
-          {
-            "parameters": {
-              "Unit": "A",
-              "Min": "0",
-              "Step": "1.5",
-              "Label": "SET CURRENT (TEST)",
-              "Var": "Current",
-              "Max": "20"
-            },
-            "row": 2,
-            "col": 2,
-            "widgetType": "Basic.SpinBox"
-          },
-          {
-            "colSpan": 2,
-            "parameters": {
-              "IntDigits": "3",
-              "Label": "LARGE VOLTAGE (3+2)",
-              "Var": "Voltage",
-              "FracDigits": "2",
-              "Unit": "V"
-            },
-            "row": 0,
-            "rowSpan": 2,
-            "col": 0,
-            "widgetType": "Basic.ArtisticVar"
-          },
-          {
-            "parameters": {
-              "IntDigits": "2",
-              "Label": "CURRENT (2+2)",
-              "Var": "Current",
-              "FracDigits": "2",
-              "Unit": "A"
-            },
-            "row": 0,
-            "col": 2,
-            "widgetType": "Basic.ArtisticVar"
-          },
-          {
-            "parameters": {
-              "IntDigits": "4",
-              "Label": "RESISTANCE (4+1)",
-              "Var": "Resistance",
-              "FracDigits": "1",
-              "Unit": "Ohm"
-            },
-            "row": 1,
-            "col": 2,
-            "widgetType": "Basic.ArtisticVar"
-          }
-        ],
-        "mode": "Grid"
-      },
       "softKeys": {
         "Tab1": {
           "style": "Active",
@@ -80,9 +8,81 @@
         }
       },
       "id": "test_main",
-      "title": "03. STRESS TEST: Basic.ArtisticVar"
+      "title": "03. STRESS TEST: Basic.ArtisticVar",
+      "layout": {
+        "widgets": [
+          {
+            "row": 2,
+            "col": 0,
+            "parameters": {
+              "Min": "0",
+              "Var": "Voltage",
+              "Unit": "V",
+              "Label": "SET VOLTAGE (TEST)",
+              "Max": "300",
+              "Step": "12.5"
+            },
+            "widgetType": "Basic.SpinBox",
+            "colSpan": 2
+          },
+          {
+            "row": 2,
+            "col": 2,
+            "widgetType": "Basic.SpinBox",
+            "parameters": {
+              "Min": "0",
+              "Var": "Current",
+              "Unit": "A",
+              "Label": "SET CURRENT (TEST)",
+              "Max": "20",
+              "Step": "1.5"
+            }
+          },
+          {
+            "row": 0,
+            "colSpan": 2,
+            "widgetType": "Basic.ArtisticVar",
+            "parameters": {
+              "Var": "Voltage",
+              "IntDigits": "3",
+              "FracDigits": "2",
+              "Label": "LARGE VOLTAGE (3+2)",
+              "Unit": "V"
+            },
+            "rowSpan": 2,
+            "col": 0
+          },
+          {
+            "row": 0,
+            "col": 2,
+            "widgetType": "Basic.ArtisticVar",
+            "parameters": {
+              "Var": "Current",
+              "IntDigits": "2",
+              "FracDigits": "2",
+              "Label": "CURRENT (2+2)",
+              "Unit": "A"
+            }
+          },
+          {
+            "row": 1,
+            "col": 2,
+            "widgetType": "Basic.ArtisticVar",
+            "parameters": {
+              "Var": "Resistance",
+              "IntDigits": "4",
+              "FracDigits": "1",
+              "Label": "RESISTANCE (4+1)",
+              "Unit": "Ohm"
+            }
+          }
+        ],
+        "mode": "Grid",
+        "rows": 3,
+        "columns": 3
+      }
     }
   ],
-  "initialNodeId": "test_main",
-  "deviceName": "03_artistic_var.json"
+  "deviceName": "03_artistic_var.json",
+  "initialNodeId": "test_main"
 }

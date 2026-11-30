@@ -1,77 +1,6 @@
 {
   "nodes": [
     {
-      "layout": {
-        "rows": 2,
-        "columns": 3,
-        "widgets": [
-          {
-            "parameters": {
-              "States": "READY, RUN, FAULT, PAUSE",
-              "Label": "NetState (States)",
-              "Var": "NetState"
-            },
-            "row": 0,
-            "col": 0,
-            "widgetType": "Basic.TagText"
-          },
-          {
-            "parameters": {
-              "States": "AUTO 20A, FINE 2A, OVLD",
-              "Label": "AmpRange (States)",
-              "Var": "AmpRange"
-            },
-            "row": 0,
-            "col": 1,
-            "widgetType": "Basic.TagText"
-          },
-          {
-            "parameters": {
-              "Format": "F0",
-              "Label": "Voltage (F0)",
-              "Var": "Voltage",
-              "Unit": "V"
-            },
-            "row": 0,
-            "col": 2,
-            "widgetType": "Basic.TagText"
-          },
-          {
-            "parameters": {
-              "Format": "F1",
-              "Label": "Voltage (F1)",
-              "Var": "Voltage",
-              "Unit": "V"
-            },
-            "row": 1,
-            "col": 0,
-            "widgetType": "Basic.TagText"
-          },
-          {
-            "parameters": {
-              "Format": "F2",
-              "Label": "Current (F2)",
-              "Var": "Current",
-              "Unit": "A"
-            },
-            "row": 1,
-            "col": 1,
-            "widgetType": "Basic.TagText"
-          },
-          {
-            "parameters": {
-              "Format": "F3",
-              "Label": "Frequency (F3)",
-              "Var": "Frequency",
-              "Unit": "Hz"
-            },
-            "row": 1,
-            "col": 2,
-            "widgetType": "Basic.TagText"
-          }
-        ],
-        "mode": "Grid"
-      },
       "softKeys": {
         "Tab1": {
           "style": "Active",
@@ -79,9 +8,80 @@
         }
       },
       "id": "test_main",
-      "title": "02. STRESS TEST: Basic.TagText"
+      "title": "02. STRESS TEST: Basic.TagText",
+      "layout": {
+        "widgets": [
+          {
+            "row": 0,
+            "col": 0,
+            "widgetType": "Basic.TagText",
+            "parameters": {
+              "Var": "NetState",
+              "States": "READY, RUN, FAULT, PAUSE",
+              "Label": "NetState (States)"
+            }
+          },
+          {
+            "row": 0,
+            "col": 1,
+            "widgetType": "Basic.TagText",
+            "parameters": {
+              "Var": "AmpRange",
+              "States": "AUTO 20A, FINE 2A, OVLD",
+              "Label": "AmpRange (States)"
+            }
+          },
+          {
+            "row": 0,
+            "col": 2,
+            "widgetType": "Basic.TagText",
+            "parameters": {
+              "Var": "Voltage",
+              "Label": "Voltage (F0)",
+              "Unit": "V",
+              "Format": "F0"
+            }
+          },
+          {
+            "row": 1,
+            "col": 0,
+            "widgetType": "Basic.TagText",
+            "parameters": {
+              "Var": "Voltage",
+              "Label": "Voltage (F1)",
+              "Unit": "V",
+              "Format": "F1"
+            }
+          },
+          {
+            "row": 1,
+            "col": 1,
+            "widgetType": "Basic.TagText",
+            "parameters": {
+              "Var": "Current",
+              "Label": "Current (F2)",
+              "Unit": "A",
+              "Format": "F2"
+            }
+          },
+          {
+            "row": 1,
+            "col": 2,
+            "widgetType": "Basic.TagText",
+            "parameters": {
+              "Var": "Frequency",
+              "Label": "Frequency (F3)",
+              "Unit": "Hz",
+              "Format": "F3"
+            }
+          }
+        ],
+        "mode": "Grid",
+        "rows": 2,
+        "columns": 3
+      }
     }
   ],
-  "initialNodeId": "test_main",
-  "deviceName": "02_tag_text.json"
+  "deviceName": "02_tag_text.json",
+  "initialNodeId": "test_main"
 }

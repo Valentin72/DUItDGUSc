@@ -1,69 +1,6 @@
 {
   "nodes": [
     {
-      "layout": {
-        "rows": 2,
-        "columns": 2,
-        "widgets": [
-          {
-            "parameters": {
-              "Unit": "V",
-              "FracDigits": "1",
-              "Min": "0",
-              "IntDigits": "3",
-              "Label": "Umax (Frac=1)",
-              "Var": "UmaxLimit",
-              "Max": "300"
-            },
-            "row": 0,
-            "col": 0,
-            "widgetType": "Basic.NumInput"
-          },
-          {
-            "parameters": {
-              "Unit": "A",
-              "FracDigits": "2",
-              "Min": "0",
-              "IntDigits": "2",
-              "Label": "Imax (Frac=2)",
-              "Var": "ImaxLimit",
-              "Max": "20"
-            },
-            "row": 0,
-            "col": 1,
-            "widgetType": "Basic.NumInput"
-          },
-          {
-            "parameters": {
-              "Unit": "%",
-              "FracDigits": "0",
-              "Min": "10",
-              "IntDigits": "3",
-              "Label": "Backlight (Frac=0)",
-              "Var": "Backlight",
-              "Max": "100"
-            },
-            "row": 1,
-            "col": 0,
-            "widgetType": "Basic.NumInput"
-          },
-          {
-            "parameters": {
-              "Unit": "V",
-              "FracDigits": "1",
-              "Min": "-100",
-              "IntDigits": "3",
-              "Label": "Signed (-100..100)",
-              "Var": "PsuVoltageSet",
-              "Max": "100"
-            },
-            "row": 1,
-            "col": 1,
-            "widgetType": "Basic.NumInput"
-          }
-        ],
-        "mode": "Grid"
-      },
       "softKeys": {
         "Tab1": {
           "style": "Active",
@@ -71,9 +8,72 @@
         }
       },
       "id": "test_main",
-      "title": "05. STRESS TEST: Basic.NumInput"
+      "title": "05. STRESS TEST: Basic.NumInput",
+      "layout": {
+        "widgets": [
+          {
+            "row": 0,
+            "col": 0,
+            "widgetType": "Basic.NumInput",
+            "parameters": {
+              "Min": "0",
+              "Var": "UmaxLimit",
+              "Unit": "V",
+              "FracDigits": "1",
+              "IntDigits": "3",
+              "Label": "Umax (Frac=1)",
+              "Max": "300"
+            }
+          },
+          {
+            "row": 0,
+            "col": 1,
+            "widgetType": "Basic.NumInput",
+            "parameters": {
+              "Min": "0",
+              "Var": "ImaxLimit",
+              "Unit": "A",
+              "FracDigits": "2",
+              "IntDigits": "2",
+              "Label": "Imax (Frac=2)",
+              "Max": "20"
+            }
+          },
+          {
+            "row": 1,
+            "col": 0,
+            "widgetType": "Basic.NumInput",
+            "parameters": {
+              "Min": "10",
+              "Var": "Backlight",
+              "Unit": "%",
+              "FracDigits": "0",
+              "IntDigits": "3",
+              "Label": "Backlight (Frac=0)",
+              "Max": "100"
+            }
+          },
+          {
+            "row": 1,
+            "col": 1,
+            "widgetType": "Basic.NumInput",
+            "parameters": {
+              "Min": "-100",
+              "Var": "PsuVoltageSet",
+              "Unit": "V",
+              "FracDigits": "1",
+              "IntDigits": "3",
+              "Label": "Signed (-100..100)",
+              "Max": "100"
+            }
+          }
+        ],
+        "mode": "Grid",
+        "rows": 2,
+        "columns": 2
+      }
     }
   ],
-  "initialNodeId": "test_main",
-  "deviceName": "05_num_input.json"
+  "deviceName": "05_num_input.json",
+  "initialNodeId": "test_main"
 }

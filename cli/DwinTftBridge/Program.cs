@@ -201,7 +201,7 @@ internal static class Program
             InitShowBase(cfgObj, pageId, tag);
             SetPropOrField(cfgObj, "Var_Point", vp);
             SetField(cfgObj, "_VarStrPoint", vp.ToString("X4"));
-            short sMin = 0, sMax = 100; ushort sIc = 14; foreach (var pt in details.Split(",")) { var kv = pt.Trim().Split("="); if (kv.Length==2 && kv[0]=="VMin") short.TryParse(kv[1], out sMin); if (kv.Length==2 && kv[0]=="VMax") short.TryParse(kv[1], out sMax); if (kv.Length==2 && kv[0]=="Icon") ushort.TryParse(kv[1], out sIc); } SetPropOrField(cfgObj, "V_Begin", sMin); SetPropOrField(cfgObj, "V_End", sMax);
+            short sMin = 0, sMax = 100; ushort sIc = 14; foreach (var pt in details.Split(',')) { var kv = pt.Trim().Split('='); if (kv.Length==2 && kv[0]=="VMin") short.TryParse(kv[1], out sMin); if (kv.Length==2 && kv[0]=="VMax") short.TryParse(kv[1], out sMax); if (kv.Length==2 && kv[0]=="Icon") ushort.TryParse(kv[1], out sIc); } SetPropOrField(cfgObj, "V_Begin", sMin); SetPropOrField(cfgObj, "V_End", sMax);
             SetPropOrField(cfgObj, "X_Begin", (ushort)x1);
             SetPropOrField(cfgObj, "X_End", (ushort)x2);
             SetPropOrField(cfgObj, "Y", (ushort)y1);
@@ -216,7 +216,7 @@ internal static class Program
             InitShowBase(cfgObj, pageId, tag);
             SetPropOrField(cfgObj, "Var_Point", vp);
             SetField(cfgObj, "_VarStrPoint", vp.ToString("X4"));
-            short dMin = 0, dMax = 100, dA1 = -135, dA2 = 135; ushort dIc = 15; foreach (var pt in details.Split(",")) { var kv = pt.Trim().Split("="); if (kv.Length==2 && kv[0]=="VMin") short.TryParse(kv[1], out dMin); if (kv.Length==2 && kv[0]=="VMax") short.TryParse(kv[1], out dMax); if (kv.Length==2 && kv[0]=="A1") short.TryParse(kv[1], out dA1); if (kv.Length==2 && kv[0]=="A2") short.TryParse(kv[1], out dA2); if (kv.Length==2 && kv[0]=="Icon") ushort.TryParse(kv[1], out dIc); } SetPropOrField(cfgObj, "Var_Position", MakeCpoint(asm, (x1 + x2) / 2, (y1 + y2) / 2)); SetPropOrField(cfgObj, "V_Begin", dMin); SetPropOrField(cfgObj, "V_End", dMax); SetPropOrField(cfgObj, "Angle_Begin", dA1); SetPropOrField(cfgObj, "Angle_End", dA2); SetPropOrField(cfgObj, "Icon_Id", dIc);
+            short dMin = 0, dMax = 100, dA1 = -135, dA2 = 135; ushort dIc = 15; foreach (var pt in details.Split(',')) { var kv = pt.Trim().Split('='); if (kv.Length==2 && kv[0]=="VMin") short.TryParse(kv[1], out dMin); if (kv.Length==2 && kv[0]=="VMax") short.TryParse(kv[1], out dMax); if (kv.Length==2 && kv[0]=="A1") short.TryParse(kv[1], out dA1); if (kv.Length==2 && kv[0]=="A2") short.TryParse(kv[1], out dA2); if (kv.Length==2 && kv[0]=="Icon") ushort.TryParse(kv[1], out dIc); } SetPropOrField(cfgObj, "Var_Position", MakeCpoint(asm, (x1 + x2) / 2, (y1 + y2) / 2)); SetPropOrField(cfgObj, "V_Begin", dMin); SetPropOrField(cfgObj, "V_End", dMax); SetPropOrField(cfgObj, "Angle_Begin", dA1); SetPropOrField(cfgObj, "Angle_End", dA2); SetPropOrField(cfgObj, "Icon_Id", dIc);
             SetPropOrField(cfgObj, "Icon_lib", (byte)40);
         }
         else if (kind == "QrCode")

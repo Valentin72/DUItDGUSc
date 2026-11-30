@@ -1,95 +1,6 @@
 {
   "nodes": [
     {
-      "layout": {
-        "rows": 3,
-        "columns": 2,
-        "widgets": [
-          {
-            "parameters": {
-              "Unit": "V",
-              "Min": "0",
-              "Step": "30",
-              "Label": "ROTATE VOLTAGE DIAL (0..300V)",
-              "Var": "Voltage",
-              "Max": "300"
-            },
-            "row": 2,
-            "col": 0,
-            "widgetType": "Basic.SpinBox"
-          },
-          {
-            "parameters": {
-              "Unit": "A",
-              "Min": "0",
-              "Step": "2",
-              "Label": "ROTATE CURRENT DIAL (0..20A)",
-              "Var": "Current",
-              "Max": "20"
-            },
-            "row": 2,
-            "col": 1,
-            "widgetType": "Basic.SpinBox"
-          },
-          {
-            "parameters": {
-              "Unit": "V",
-              "Min": "0",
-              "AngleEnd": "90",
-              "AngleStart": "-90",
-              "Label": "Sweep -90..+90",
-              "Var": "Voltage",
-              "Max": "300"
-            },
-            "row": 0,
-            "col": 0,
-            "widgetType": "Basic.Dial"
-          },
-          {
-            "parameters": {
-              "Unit": "A",
-              "Min": "0",
-              "AngleEnd": "135",
-              "AngleStart": "-135",
-              "Label": "Sweep -135..+135",
-              "Var": "Current",
-              "Max": "20"
-            },
-            "row": 0,
-            "col": 1,
-            "widgetType": "Basic.Dial"
-          },
-          {
-            "parameters": {
-              "Unit": "%",
-              "Min": "0",
-              "AngleEnd": "180",
-              "AngleStart": "0",
-              "Label": "Sweep 0..180",
-              "Var": "Backlight",
-              "Max": "100"
-            },
-            "row": 1,
-            "col": 0,
-            "widgetType": "Basic.Dial"
-          },
-          {
-            "parameters": {
-              "Unit": "Hz",
-              "Min": "45",
-              "AngleEnd": "150",
-              "AngleStart": "-150",
-              "Label": "Sweep -150..+150",
-              "Var": "Frequency",
-              "Max": "65"
-            },
-            "row": 1,
-            "col": 1,
-            "widgetType": "Basic.Dial"
-          }
-        ],
-        "mode": "Grid"
-      },
       "softKeys": {
         "Tab1": {
           "style": "Active",
@@ -97,9 +8,98 @@
         }
       },
       "id": "test_main",
-      "title": "08. STRESS TEST: Basic.Dial (0x5A06)"
+      "title": "08. STRESS TEST: Basic.Dial (0x5A06)",
+      "layout": {
+        "widgets": [
+          {
+            "row": 2,
+            "col": 0,
+            "widgetType": "Basic.SpinBox",
+            "parameters": {
+              "Min": "0",
+              "Var": "Voltage",
+              "Unit": "V",
+              "Label": "ROTATE VOLTAGE DIAL (0..300V)",
+              "Max": "300",
+              "Step": "30"
+            }
+          },
+          {
+            "row": 2,
+            "col": 1,
+            "widgetType": "Basic.SpinBox",
+            "parameters": {
+              "Min": "0",
+              "Var": "Current",
+              "Unit": "A",
+              "Label": "ROTATE CURRENT DIAL (0..20A)",
+              "Max": "20",
+              "Step": "2"
+            }
+          },
+          {
+            "row": 0,
+            "col": 0,
+            "widgetType": "Basic.Dial",
+            "parameters": {
+              "Min": "0",
+              "Var": "Voltage",
+              "Unit": "V",
+              "AngleEnd": "90",
+              "Label": "Sweep -90..+90",
+              "Max": "300",
+              "AngleStart": "-90"
+            }
+          },
+          {
+            "row": 0,
+            "col": 1,
+            "widgetType": "Basic.Dial",
+            "parameters": {
+              "Min": "0",
+              "Var": "Current",
+              "Unit": "A",
+              "AngleEnd": "135",
+              "Label": "Sweep -135..+135",
+              "Max": "20",
+              "AngleStart": "-135"
+            }
+          },
+          {
+            "row": 1,
+            "col": 0,
+            "widgetType": "Basic.Dial",
+            "parameters": {
+              "Min": "0",
+              "Var": "Backlight",
+              "Unit": "%",
+              "AngleEnd": "180",
+              "Label": "Sweep 0..180",
+              "Max": "100",
+              "AngleStart": "0"
+            }
+          },
+          {
+            "row": 1,
+            "col": 1,
+            "widgetType": "Basic.Dial",
+            "parameters": {
+              "Min": "45",
+              "Var": "Frequency",
+              "Unit": "Hz",
+              "AngleEnd": "150",
+              "Label": "Sweep -150..+150",
+              "Max": "65",
+              "AngleStart": "-150"
+            }
+          }
+        ],
+        "mode": "Grid",
+        "rows": 3,
+        "columns": 2
+      }
     }
   ],
-  "initialNodeId": "test_main",
-  "deviceName": "08_dial.json"
+  "deviceName": "08_dial.json",
+  "initialNodeId": "test_main"
 }
