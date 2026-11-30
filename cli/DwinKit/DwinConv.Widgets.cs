@@ -88,19 +88,25 @@ public sealed partial class DwinConv
                 continue;
             }
             bool inZone = w.Parameters.ContainsKey("Zone") && !string.IsNullOrWhiteSpace(w.Parameters["Zone"]);
-            if (!inZone) DrawBox(cv, x1, y1, x2, y2, Theme.CardBg, Theme.PrimaryInk, 1.5f);
+            bool noBorder = w.WidgetType == "Basic.Text" && (P("Border", "1") == "0" || P("Transparent", "0") == "1"); if (!inZone && !noBorder) DrawBox(cv, x1, y1, x2, y2, Theme.CardBg, Theme.PrimaryInk, 1.5f);
             string tag = P("Var", "Voltage"), lbl = NiceTitle(tag, P("Label", "")), unit = P("Unit", "");
             var (vp, sc) = Tag(tag, node.Id);
             byte frac = DwinVpMap.FracDigits(sc);
             switch (w.WidgetType)
             {
-                case "Basic.ArtisticVar":
+                                case "Basic.ArtisticVar":
+                {
                     DrawWrappedText(cv, (string.IsNullOrEmpty(unit) || lbl.Contains("(")) ? lbl : string.Concat(lbl, ", ", unit), x1 + 3, y1 + 2, x2 - 3, y1 + 22, Theme.PrimaryInk, 9.5f, true);
                     DrawBox(cv, x1 + 8, y1 + 22, x2 - 8, y2 - 6, Theme.ScreenBg, Theme.KeyBorder, 1.5f);
-                    show.Add(new Show03ArtisticVar { Vp = vp, X = (x1 + x2) / 2 - 42, Y = (y1 + y2) / 2 - 12,
-                        NInt = byte.Parse(P("IntDigits", "3")), NDot = frac, Lib = 40 });
+                    byte nInt = byte.TryParse(P("IntDigits", "3"), out var idA) ? (byte)Math.Clamp((int)idA, 1, 8) : (byte)3;
+                    byte nDot = byte.TryParse(P("FracDigits", ""), out var fdA) ? (byte)Math.Clamp((int)fdA, 0, 5) : frac;
+                    int chars = nInt + nDot + (nDot > 0 ? 1 : 0);
+                    var (icon0, cwA, chA) = AllocCustomArtisticDigits(x2 - x1 - 16, y2 - y1 - 28, chars);
+                    int artX = x1 + 8 + Math.Max(4, ((x2 - x1 - 16) - chars * cwA) / 2);
+                    int artY = y1 + 22 + Math.Max(2, ((y2 - y1 - 28) - chA) / 2);
+                    show.Add(new Show03ArtisticVar { Vp = vp, X = artX, Y = artY, Icon0 = icon0, NInt = nInt, NDot = nDot, Lib = 40 });
                     break;
-                case "Basic.IconVar":
+                }case "Basic.IconVar":
                     DrawWrappedText(cv, lbl, x1 + 3, y1 + 2, x2 - 3, y1 + 22, Theme.PrimaryInk, 9f, true);
                     int bwIcon = Math.Min(118, x2 - x1 - 12), ix = (x1 + x2 - bwIcon) / 2, iy = (y1 + y2) / 2 - 10;
                     DrawBox(cv, ix, iy, ix + bwIcon, iy + 34, "#1E293B", Theme.PrimaryInk);
@@ -117,7 +123,7 @@ public sealed partial class DwinConv
                         Up = false, Step = RawU(st, sc), Min = RawS(mn, sc), Max = RawS(mx, sc) });
                     touch.Add(new TouchFE02Incremental { Page = pid, Vp = vp, X1 = x2 - 6 - bw, Y1 = my - 14, X2 = x2 - 6, Y2 = my + 18,
                         Up = true, Step = RawU(st, sc), Min = RawS(mn, sc), Max = RawS(mx, sc) });
-                    show.Add(new Show10DataVar { Vp = vp, X = x1 + bw + 14, Y = my - 8, Color565 = Theme.PrimaryInk565, FontIdx = 12, NInt = 4, NDot = frac });
+                    byte sbInt = byte.TryParse(P("IntDigits", "4"), out var sbi) ? (byte)Math.Clamp((int)sbi, 1, 8) : (byte)4; byte sbDot = byte.TryParse(P("FracDigits", ""), out var sbd) ? (byte)Math.Clamp((int)sbd, 0, 5) : frac; show.Add(new Show10DataVar { Vp = vp, X = (x1 + x2) / 2 - (sbInt + sbDot) * 4, Y = my - 8, Color565 = Theme.PrimaryInk565, FontIdx = 12, NInt = sbInt, NDot = sbDot });
                     break;
                 case "Basic.Progress":
                     int maxP = int.TryParse(P("Max", "100"), out var mp) ? mp : 100;
@@ -178,8 +184,8 @@ public sealed partial class DwinConv
                     touch.Add(new TouchFE02Incremental { Page = pid, Vp = vp, X1 = x2 - 6 - niBw, Y1 = niMy - 14, X2 = x2 - 6, Y2 = niMy + 18, Up = true, Step = RawU(niSt, sc), Min = RawS(niMn, sc), Max = RawS(niMx, sc) });
                     var (kx1, ky1, kx2, ky2) = GetNumpadRect();
                     int dispX = (x1 + x2) / 2 - 24, dispY = niMy - 8;
-                    touch.Add(new TouchFE00DataInput { Page = pid, Vp = vp, X1 = x1 + niBw + 10, Y1 = niMy - 14, X2 = x2 - niBw - 10, Y2 = niMy + 18, DispX = dispX, DispY = dispY, KbX1 = kx1, KbY1 = ky1, KbX2 = kx2, KbY2 = ky2, Color565 = Theme.PrimaryInk565, IntDigits = 4, FracDigits = frac, VarType = (byte)(niMn < 0 ? 5 : 0), KbPage = (ushort)Nodes.Count });
-                    show.Add(new Show10DataVar { Vp = vp, X = dispX, Y = dispY, Color565 = Theme.PrimaryInk565, FontIdx = 12, NInt = 4, NDot = frac });
+                    byte niInt = byte.TryParse(P("IntDigits", "4"), out var nii) ? (byte)Math.Clamp((int)nii, 1, 8) : (byte)4; byte niDot = byte.TryParse(P("FracDigits", ""), out var nid) ? (byte)Math.Clamp((int)nid, 0, 5) : frac; touch.Add(new TouchFE00DataInput { Page = pid, Vp = vp, X1 = x1 + niBw + 10, Y1 = niMy - 14, X2 = x2 - niBw - 10, Y2 = niMy + 18, DispX = dispX, DispY = dispY, KbX1 = kx1, KbY1 = ky1, KbX2 = kx2, KbY2 = ky2, Color565 = Theme.PrimaryInk565, IntDigits = niInt, FracDigits = niDot, VarType = (byte)(niMn < 0 ? 5 : 0), KbPage = (ushort)Nodes.Count });
+                    show.Add(new Show10DataVar { Vp = vp, X = dispX, Y = dispY, Color565 = Theme.PrimaryInk565, FontIdx = 12, NInt = niInt, NDot = niDot });
                     break;
                 }
                 case "Basic.Video":
@@ -312,7 +318,7 @@ public sealed partial class DwinConv
                         }
                         else
                         {
-                            show.Add(new Show10DataVar { Vp = vp, X = x1 + 8, Y = y1 + 26, Color565 = 0xFFFF, FontIdx = 14, NInt = 3, NDot = frac });
+                            string fmtStr = P("Format", ""); byte nDot = fmtStr.StartsWith("F", StringComparison.OrdinalIgnoreCase) && byte.TryParse(fmtStr[1..], out var fd) ? (byte)Math.Clamp((int)fd, 0, 5) : frac; byte nInt = byte.TryParse(P("IntDigits", "3"), out var idig) ? (byte)Math.Clamp((int)idig, 1, 8) : (byte)3; show.Add(new Show10DataVar { Vp = vp, X = x1 + 8, Y = y1 + 26, Color565 = 0xFFFF, FontIdx = 14, NInt = nInt, NDot = nDot });
                             if (!string.IsNullOrEmpty(unit)) DrawText(cv, unit, x2 - 34, y1 + 24, x2 - 4, y2 - 4, "#F8FAFC", (Width / 580f) * 9f, true);
                         }
                     }

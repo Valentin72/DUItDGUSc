@@ -22,7 +22,7 @@ public sealed partial class DwinConv
                 continue;
             }
             if (!node.SoftKeys.TryGetValue(key, out var sk) || string.IsNullOrWhiteSpace(sk.Label))
-                continue; // РїСѓСЃС‚С‹Рµ СЃР»РѕС‚С‹ РѕСЃС‚Р°РІР»СЏРµРј С‡РёСЃС‚С‹Рј Р±РµР»С‹Рј С„РѕРЅРѕРј
+                continue;
 
             string st = sk.Style?.ToString() ?? "";
             bool isActiveTab = ti >= 0 && !string.IsNullOrWhiteSpace(sk.NavigateTo) && ResolveNav(node, sk.NavigateTo) == pid;
