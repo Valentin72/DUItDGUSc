@@ -23,5 +23,10 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Duit.Core\Duit.Core.csproj" />
+    <ProjectReference Include="..\cli\DwinKit\DwinKit.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\cli\Duit.Cli\Templates\**\*.*" Link="Templates\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\cli\DwinTftBridge\bin\**\DwinTftBridge.exe" Link="bridge\DwinTftBridge.exe" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\cli\DwinTftBridge\bin')" />
   </ItemGroup>
 </Project>

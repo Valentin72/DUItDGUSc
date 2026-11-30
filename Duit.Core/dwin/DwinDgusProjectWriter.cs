@@ -170,7 +170,7 @@ public static class DwinDgusProjectWriter
     {
         string[] relPaths =
         {
-            Path.Combine("bridge", "DwinTftBridge.exe"),
+            Path.Combine(AppContext.BaseDirectory, "bridge", "DwinTftBridge.exe"), Path.Combine("bridge", "DwinTftBridge.exe"),
             Path.Combine("cli", "DwinTftBridge", "bin", "Release", "net48", "win-x86", "DwinTftBridge.exe"),
             Path.Combine("cli", "DwinTftBridge", "bin", "Debug", "net48", "win-x86", "DwinTftBridge.exe"),
             Path.Combine("cli", "DwinTftBridge", "bin", "Release", "net48", "DwinTftBridge.exe"),
@@ -197,7 +197,7 @@ public static class DwinDgusProjectWriter
     {
         string[] relPaths =
         {
-            Path.Combine("cli", "Duit.Cli", "Templates", "DWprj.tft"),
+            Path.Combine(AppContext.BaseDirectory, "Templates", "DWprj.tft"), Path.Combine("Templates", "DWprj.tft"), Path.Combine("cli", "Duit.Cli", "Templates", "DWprj.tft"),
             Path.Combine("Templates", "DWprj.tft"),
             "DWprj.tft"
         };
