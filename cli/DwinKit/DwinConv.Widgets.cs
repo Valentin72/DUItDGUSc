@@ -321,7 +321,7 @@ public sealed partial class DwinConv
                                 using var sbmp = new SkiaSharp.SKBitmap(sw, sh);
                                 using var scv = new SkiaSharp.SKCanvas(sbmp);
                                 scv.Clear(SkiaSharp.SKColor.Parse(Theme.CardBg));
-                                DrawWrappedText(scv, stText, 2, 0, sw - 2, sh, "#F8FAFC", (Width / 580f) * 9.5f, true);
+                                DrawWrappedText(scv, stText, 2, 0, sw - 2, sh, Theme.PrimaryInk, (Width / 580f) * 9.5f, true);
                                 _sprites40.Add((SpriteLib40.Jpeg(sbmp), sw, sh));
                             }
                             if (stArr.Length > 0)
