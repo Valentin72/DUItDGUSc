@@ -1,89 +1,89 @@
 {
-  "deviceName": "06_button.json",
+  "initialNodeId": "test_main",
   "nodes": [
     {
-      "layout": {
-        "mode": "Grid",
-        "widgets": [
-          {
-            "col": 0,
-            "parameters": {
-              "Param": "UmaxLimit:5",
-              "Label": "StepTag +5V",
-              "Action": "StepTag",
-              "Style": "Accent"
-            },
-            "row": 0,
-            "widgetType": "Basic.Button"
-          },
-          {
-            "col": 1,
-            "parameters": {
-              "Param": "UmaxLimit:-5",
-              "Label": "StepTag -5V",
-              "Action": "StepTag",
-              "Style": "Default"
-            },
-            "row": 0,
-            "widgetType": "Basic.Button"
-          },
-          {
-            "col": 2,
-            "parameters": {
-              "Param": "PsuEnabled",
-              "Label": "ToggleTag (0/1)",
-              "Action": "ToggleTag",
-              "Style": "Active"
-            },
-            "row": 0,
-            "widgetType": "Basic.Button"
-          },
-          {
-            "col": 0,
-            "parameters": {
-              "Param": "AmpRange:3",
-              "Label": "CycleTag (3 modes)",
-              "Action": "CycleTag",
-              "Style": "Default"
-            },
-            "row": 1,
-            "widgetType": "Basic.Button"
-          },
-          {
-            "col": 1,
-            "parameters": {
-              "Param": "UmaxLimit=230",
-              "Label": "SetTag Umax=230",
-              "Action": "SetTag",
-              "Style": "Accent"
-            },
-            "row": 1,
-            "widgetType": "Basic.Button"
-          },
-          {
-            "col": 2,
-            "parameters": {
-              "Param": "PsuEnabled=0",
-              "Label": "EMERGENCY STOP",
-              "Action": "SetTag",
-              "Style": "Danger"
-            },
-            "row": 1,
-            "widgetType": "Basic.Button"
-          }
-        ],
-        "columns": 3,
-        "rows": 2
-      },
-      "id": "test_main",
-      "title": "06. STRESS TEST: Basic.Button",
       "softKeys": {
         "Tab1": {
           "label": "06_button.json",
           "style": "Active"
         }
-      }
+      },
+      "id": "test_main",
+      "layout": {
+        "columns": 3,
+        "widgets": [
+          {
+            "parameters": {
+              "Label": "StepTag +5V",
+              "Style": "Accent",
+              "Param": "UmaxLimit:5",
+              "Action": "StepTag"
+            },
+            "widgetType": "Basic.Button",
+            "row": 0,
+            "col": 0
+          },
+          {
+            "parameters": {
+              "Label": "StepTag -5V",
+              "Style": "Default",
+              "Param": "UmaxLimit:-5",
+              "Action": "StepTag"
+            },
+            "widgetType": "Basic.Button",
+            "row": 0,
+            "col": 1
+          },
+          {
+            "parameters": {
+              "Label": "ToggleTag (0/1)",
+              "Style": "Active",
+              "Param": "PsuEnabled",
+              "Action": "ToggleTag"
+            },
+            "widgetType": "Basic.Button",
+            "row": 0,
+            "col": 2
+          },
+          {
+            "parameters": {
+              "Label": "CycleTag (3 modes)",
+              "Style": "Default",
+              "Param": "AmpRange:3",
+              "Action": "CycleTag"
+            },
+            "widgetType": "Basic.Button",
+            "row": 1,
+            "col": 0
+          },
+          {
+            "parameters": {
+              "Label": "SetTag Umax=230",
+              "Style": "Accent",
+              "Param": "UmaxLimit=230",
+              "Action": "SetTag"
+            },
+            "widgetType": "Basic.Button",
+            "row": 1,
+            "col": 1
+          },
+          {
+            "parameters": {
+              "Label": "EMERGENCY STOP",
+              "Style": "Danger",
+              "Param": "PsuEnabled=0",
+              "Action": "SetTag"
+            },
+            "widgetType": "Basic.Button",
+            "row": 1,
+            "col": 2
+          }
+        ],
+        "rows": 2,
+        "mode": "Grid"
+      },
+      "title": "06. STRESS TEST: Basic.Button"
     }
   ],
-  "initialNodeId": "test_main"
+  "deviceName": "06_button.json"
 }

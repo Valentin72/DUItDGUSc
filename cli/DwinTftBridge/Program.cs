@@ -191,18 +191,44 @@ internal static class Program
 			SetPropOrField(cfgObj, "Icon_Min", iMin); SetPropOrField(cfgObj, "Icon0", iMin); SetPropOrField(cfgObj, "Icon0", iMin);
 			SetPropOrField(cfgObj, "Icon_Max", iMax);
 			SetPropOrField(cfgObj, "Icon_lib", lib);
-			SetPropOrField(cfgObj, "Lib_Id", lib);
+			SetPropOrField(cfgObj, "Lib_Id", lib); SetPropOrField(cfgObj, "Icon_File", (short)lib); SetPropOrField(cfgObj, "IconFile", lib.ToString());
 		}
         else if (kind == "Slider")
         {
             SetField(rectObj, "_13Type", 102);
-            Type t = asm.GetType("BizDraw.ConfigShow.SlideShow") ?? asm.GetType("BizDraw.ConfigShow.DataTextShow")!;
+            Type t = asm.GetType("BizDraw.ConfigShow.SlideShow")!;
+            cfgObj = Activator.CreateInstance(t)!;
+            InitShowBase(cfgObj, pageId, tag);
+            SetPropOrField(cfgObj, "Var_Point", vp);
+            SetField(cfgObj, "_VarStrPoint", vp.ToString("X4"));
+            SetPropOrField(cfgObj, "V_Begin", (short)0);
+            SetPropOrField(cfgObj, "V_End", (short)100);
+            SetPropOrField(cfgObj, "X_Begin", (ushort)x1);
+            SetPropOrField(cfgObj, "X_End", (ushort)x2);
+            SetPropOrField(cfgObj, "Y", (ushort)y1);
+            SetPropOrField(cfgObj, "Icon_Id", (ushort)12);
+            SetPropOrField(cfgObj, "Icon_lib", (byte)40);
+        }
+        else if (kind == "Dial")
+        {
+            SetField(rectObj, "_13Type", 104);
+            Type t = asm.GetType("BizDraw.ConfigShow.IconRotationShow") ?? asm.GetType("BizDraw.ConfigShow.IconShow")!;
+            cfgObj = Activator.CreateInstance(t)!;
+            InitShowBase(cfgObj, pageId, tag);
+            SetPropOrField(cfgObj, "Var_Point", vp);
+            SetField(cfgObj, "_VarStrPoint", vp.ToString("X4"));
+            SetPropOrField(cfgObj, "Var_Position", MakeCpoint(asm, (x1 + x2) / 2, (y1 + y2) / 2));
+            SetPropOrField(cfgObj, "Icon_lib", (byte)40);
+        }
+        else if (kind == "QrCode")
+        {
+            SetField(rectObj, "_13Type", 106);
+            Type t = asm.GetType("BizDraw.ConfigShow.QrCodeShow") ?? asm.GetType("BizDraw.ConfigShow.DataTextShow")!;
             cfgObj = Activator.CreateInstance(t)!;
             InitShowBase(cfgObj, pageId, tag);
             SetPropOrField(cfgObj, "Var_Point", vp);
             SetField(cfgObj, "_VarStrPoint", vp.ToString("X4"));
             SetPropOrField(cfgObj, "Var_Position", MakeCpoint(asm, x1, y1));
-            SetPropOrField(cfgObj, "Icon_lib", (byte)40);
         }
         else if (kind == "Curve")
         {

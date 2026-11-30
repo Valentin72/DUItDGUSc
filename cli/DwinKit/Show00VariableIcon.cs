@@ -5,7 +5,7 @@ public sealed class Show00VariableIcon : IDgusRec
     public ushort Vp; public int X, Y;
     public short VMin, VMax;
     public ushort IconMin, IconMax;
-    public byte Lib = 40, Mode = 0;
+    public byte Lib = 40, Mode = 1;
     public int Size => 32;
 
     public byte[] ToBytes()

@@ -93,16 +93,16 @@ public sealed partial class DwinConv
     }
 
     public static void DrawText(SKCanvas c, string text, int x1, int y1, int x2, int y2,
-        string hex, float size, bool bold, bool left = false)
+        string hex, float size, bool bold, bool left = false, bool right = false)
     {
         using var tf = SKTypeface.FromFamilyName("Arial", bold ? SKFontStyle.Bold : SKFontStyle.Normal);
         using var fnt = new SKFont(tf, size);
         using var p = new SKPaint { Color = SKColor.Parse(hex), IsAntialias = true };
         var lines = text.Split('\n');
         float lh = size + 2.2f, y = y1 + ((y2 - y1) - lines.Length * lh) / 2f + size * 0.85f;
-        float x = left ? x1 + 6 : (x1 + x2) / 2f;
+        float x = left ? x1 + 6 : right ? x2 - 6 : (x1 + x2) / 2f;
         foreach (var ln in lines)
-        { c.DrawText(ln.Replace("\u25C0", "<").Replace("\u25B6", ">").Replace("◀", "<").Replace("\u25B6", ">").Replace("▶", ">"), x, y, left ? SKTextAlign.Left : SKTextAlign.Center, fnt, p); y += lh; }
+        { c.DrawText(ln.Replace("\u25C0", "<").Replace("\u25B6", ">").Replace("◀", "<").Replace("\u25B6", ">").Replace("▶", ">"), x, y, left ? SKTextAlign.Left : right ? SKTextAlign.Right : SKTextAlign.Center, fnt, p); y += lh; }
     }
 
     private bool _hasNumInput;

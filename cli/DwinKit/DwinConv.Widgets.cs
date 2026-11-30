@@ -124,7 +124,7 @@ public sealed partial class DwinConv
                         _sprites40.Add((SpriteLib40.Jpeg(sbmp), sw, sh));
                     }
                     if (stArr.Length > 0)
-                        show.Add(new Show00VariableIcon { Vp = vp, X = x1 + 8, Y = y1 + 24, VMin = 0, VMax = (short)(stArr.Length - 1), IconMin = stStart, IconMax = (ushort)(stStart + stArr.Length - 1), Lib = 40 });
+                        show.Add(new Show00VariableIcon { Vp = vp, X = Math.Max(x1 + 8, (x1 + x2) / 2 - 80), Y = (y1 + y2) / 2 - 16, VMin = 0, VMax = (short)(stArr.Length - 1), IconMin = stStart, IconMax = (ushort)(stStart + stArr.Length - 1), Lib = 40 });
                     break;
                 }
                 case "Basic.SpinBox":
@@ -332,7 +332,7 @@ public sealed partial class DwinConv
                         }
                         else
                         {
-                            string fmtStr = P("Format", ""); byte nDot = fmtStr.StartsWith("F", StringComparison.OrdinalIgnoreCase) && byte.TryParse(fmtStr[1..], out var fd) ? (byte)Math.Clamp((int)fd, 0, 5) : frac; byte nInt = byte.TryParse(P("IntDigits", "3"), out var idig) ? (byte)Math.Clamp((int)idig, 1, 8) : (byte)3; show.Add(new Show10DataVar { Vp = vp, X = x1 + 8, Y = y1 + 26, Color565 = 0xFFFF, FontIdx = 14, NInt = nInt, NDot = nDot });
+                            string fmtStr = P("Format", ""); byte nDot = fmtStr.StartsWith("F", StringComparison.OrdinalIgnoreCase) && byte.TryParse(fmtStr[1..], out var fd) ? (byte)Math.Clamp((int)fd, 0, 5) : frac; byte nInt = byte.TryParse(P("IntDigits", "3"), out var idig) ? (byte)Math.Clamp((int)idig, 1, 8) : (byte)3; show.Add(new Show10DataVar { Vp = vp, X = Math.Max(x1 + 8, (x1 + x2) / 2 - 34), Y = (y1 + y2) / 2 - 4, Color565 = Theme.PrimaryInk565, FontIdx = 14, NInt = nInt, NDot = nDot });
                             if (!string.IsNullOrEmpty(unit)) DrawText(cv, unit, x2 - 34, y1 + 24, x2 - 4, y2 - 4, "#F8FAFC", (Width / 580f) * 9f, true);
                         }
                     }

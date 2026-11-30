@@ -14,7 +14,7 @@ public sealed partial class DwinConv
         _sprites40Init = true;
         _sprites40.Clear();
 
-        string[] chars = { "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", ".", "-" };
+        string[] chars = { "0", "1", "2", "3", "4", "5", "6", "7", "8", "9","-","." };
         foreach (var ch in chars)
             _sprites40.Add(RenderArtisticGlyph(ch, 22, 38, "#000000", Theme.PrimaryInk));
 
@@ -66,7 +66,7 @@ public sealed partial class DwinConv
         if (cw > (int)(ch * 0.65)) cw = Math.Max(12, (int)(ch * 0.62));
 
         ushort startIdx = (ushort)_sprites40.Count;
-        string[] chars = { "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", ".", "-" };
+        string[] chars = { "0", "1", "2", "3", "4", "5", "6", "7", "8", "9","-","." };
         foreach (var chStr in chars)
             _sprites40.Add(RenderArtisticGlyph(chStr, cw, ch, "#000000", Theme.PrimaryInk));
 
