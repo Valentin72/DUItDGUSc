@@ -40,7 +40,7 @@
 ### Quick Start
 
 ```bash
-git clone https://github.com
+git clone https://github.com/Valentin72/DUItDGUSc.git
 cd DUItDGUSc
 dotnet run --project Duit.Studio/Duit.Studio.csproj
 ```
