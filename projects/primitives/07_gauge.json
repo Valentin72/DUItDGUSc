@@ -1,0 +1,61 @@
+{
+  "deviceName": "07_gauge.json",
+  "nodes": [
+    {
+      "layout": {
+        "mode": "Grid",
+        "widgets": [
+          {
+            "row": 0,
+            "col": 0,
+            "colSpan": 2,
+            "widgetType": "Basic.Gauge",
+            "rowSpan": 2,
+            "parameters": {
+              "Unit": "V",
+              "Label": "MAIN VOLTAGE GAUGE",
+              "Min": "0",
+              "Var": "Voltage",
+              "Max": "300"
+            }
+          },
+          {
+            "col": 2,
+            "parameters": {
+              "Unit": "A",
+              "Label": "CURRENT",
+              "Min": "0",
+              "Var": "Current",
+              "Max": "20"
+            },
+            "row": 0,
+            "widgetType": "Basic.Gauge"
+          },
+          {
+            "col": 2,
+            "parameters": {
+              "Unit": "Hz",
+              "Label": "FREQUENCY",
+              "Min": "45",
+              "Var": "Frequency",
+              "Max": "65"
+            },
+            "row": 1,
+            "widgetType": "Basic.Gauge"
+          }
+        ],
+        "columns": 3,
+        "rows": 2
+      },
+      "id": "test_main",
+      "title": "07. STRESS TEST: Basic.Gauge",
+      "softKeys": {
+        "Tab1": {
+          "label": "07_gauge.json",
+          "style": "Active"
+        }
+      }
+    }
+  ],
+  "initialNodeId": "test_main"
+}

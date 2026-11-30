@@ -1,0 +1,61 @@
+{
+  "deviceName": "03_artistic_var.json",
+  "nodes": [
+    {
+      "layout": {
+        "mode": "Grid",
+        "widgets": [
+          {
+            "row": 0,
+            "col": 0,
+            "colSpan": 2,
+            "widgetType": "Basic.ArtisticVar",
+            "rowSpan": 2,
+            "parameters": {
+              "Unit": "V",
+              "Label": "LARGE VOLTAGE (3+2)",
+              "FracDigits": "2",
+              "Var": "Voltage",
+              "IntDigits": "3"
+            }
+          },
+          {
+            "col": 2,
+            "parameters": {
+              "Unit": "A",
+              "Label": "CURRENT (2+2)",
+              "FracDigits": "2",
+              "Var": "Current",
+              "IntDigits": "2"
+            },
+            "row": 0,
+            "widgetType": "Basic.ArtisticVar"
+          },
+          {
+            "col": 2,
+            "parameters": {
+              "Unit": "Ohm",
+              "Label": "RESISTANCE (4+1)",
+              "FracDigits": "1",
+              "Var": "Resistance",
+              "IntDigits": "4"
+            },
+            "row": 1,
+            "widgetType": "Basic.ArtisticVar"
+          }
+        ],
+        "columns": 3,
+        "rows": 2
+      },
+      "id": "test_main",
+      "title": "03. STRESS TEST: Basic.ArtisticVar",
+      "softKeys": {
+        "Tab1": {
+          "label": "03_artistic_var.json",
+          "style": "Active"
+        }
+      }
+    }
+  ],
+  "initialNodeId": "test_main"
+}

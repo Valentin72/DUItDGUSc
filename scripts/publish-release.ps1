@@ -19,7 +19,7 @@ if ($brExe) { Copy-Item $brExe.FullName "$rel\bridge\DwinTftBridge.exe" -Force }
 
 Write-Host "=== 3. Copying templates, configs and assets ===" -ForegroundColor Cyan
 Copy-Item "$root\cli\Duit.Cli\Templates" "$rel\Templates" -Recurse -Force
-Copy-Item "$root\config" "$rel\config" -Recurse -Force
+Copy-Item "$root\config" "$rel\config" -Recurse -Force; Copy-Item "$root\projects" "$rel\projects" -Recurse -Force
 Copy-Item "$root\assets" "$rel\assets" -Recurse -Force
 Copy-Item "$root\registers.yaml" "$rel\registers.yaml" -Force
 Remove-Item "$rel\*.pdb" -Force -ErrorAction SilentlyContinue

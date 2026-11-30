@@ -1,0 +1,83 @@
+{
+  "deviceName": "11_icon_var_bit.json",
+  "nodes": [
+    {
+      "layout": {
+        "mode": "Grid",
+        "widgets": [
+          {
+            "col": 0,
+            "parameters": {
+              "Label": "Status Bit 0",
+              "Bit": "0",
+              "Var": "OhmStatus"
+            },
+            "row": 0,
+            "widgetType": "Basic.BitIcon"
+          },
+          {
+            "col": 1,
+            "parameters": {
+              "Label": "Status Bit 1",
+              "Bit": "1",
+              "Var": "OhmStatus"
+            },
+            "row": 0,
+            "widgetType": "Basic.BitIcon"
+          },
+          {
+            "col": 2,
+            "parameters": {
+              "Label": "Status Bit 2",
+              "Bit": "2",
+              "Var": "OhmStatus"
+            },
+            "row": 0,
+            "widgetType": "Basic.BitIcon"
+          },
+          {
+            "col": 0,
+            "parameters": {
+              "States": "OFF, ON",
+              "Label": "2 States",
+              "Var": "PsuEnabled"
+            },
+            "row": 1,
+            "widgetType": "Basic.IconVar"
+          },
+          {
+            "col": 1,
+            "parameters": {
+              "States": "AUTO, FINE, OVERLOAD",
+              "Label": "3 States",
+              "Var": "AmpRange"
+            },
+            "row": 1,
+            "widgetType": "Basic.IconVar"
+          },
+          {
+            "col": 2,
+            "parameters": {
+              "States": "OK, LOW, HIGH, OPEN",
+              "Label": "4 States",
+              "Var": "NetState"
+            },
+            "row": 1,
+            "widgetType": "Basic.IconVar"
+          }
+        ],
+        "columns": 3,
+        "rows": 2
+      },
+      "id": "test_main",
+      "title": "11. STRESS TEST: Basic.IconVar & Basic.BitIcon",
+      "softKeys": {
+        "Tab1": {
+          "label": "11_icon_var_bit.json",
+          "style": "Active"
+        }
+      }
+    }
+  ],
+  "initialNodeId": "test_main"
+}
