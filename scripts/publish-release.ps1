@@ -3,7 +3,7 @@ $root = Split-Path -Parent $PSScriptRoot
 $rel = Join-Path $root "release"
 
 Write-Host "=== 1. Cleaning old release and build artifacts ===" -ForegroundColor Cyan
-Get-Process -Name "Duit.Studio","Duit.Cli","DwinKit" -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep -Milliseconds 300; if (Test-Path $rel) { Get-ChildItem $rel -Force | Remove-Item -Recurse -Force }
+Get-Process -Name "Duit.Studio","Duit.Cli","DwinKit" -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep -Milliseconds 300; if (Test-Path $rel) { Get-ChildItem $rel -Exclude "DGUS_Project","_DWIN_SET_export" -Force | Remove-Item -Recurse -Force }
 New-Item -ItemType Directory -Path "$rel\bridge" -Force | Out-Null
 
 $pubArgs = @("-c", "Release", "-r", "win-x64", "--self-contained", "true", "-p:PublishSingleFile=true", "-p:IncludeNativeLibrariesForSelfExtract=true", "-p:DebugType=None", "-p:DebugSymbols=false", "--nologo")
