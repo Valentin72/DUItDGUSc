@@ -55,7 +55,18 @@ public sealed partial class DwinConv
 
     private void AddKeyAction(MenuNodeConfig node, ushort pid, Rect r, string act, string prm, List<IDgusRec> touch)
     {
-        if (act.Equals("SetTag", StringComparison.OrdinalIgnoreCase) && prm.Contains('='))
+        if (act.Equals("StepTag", StringComparison.OrdinalIgnoreCase) && prm.Contains(':'))
+        {
+            var kv = prm.Split(':', 2);
+            var (vp, sc) = Tag(kv.ElementAt(0).Trim(), node.Id);
+            if (double.TryParse(kv.ElementAt(1).Trim(), System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out var stVal))
+            {
+                short mn = _regs.TryGetValue(kv.ElementAt(0).Trim(), out var rg) ? RawS(rg.Min, sc) : (short)0;
+                short mx = _regs.TryGetValue(kv.ElementAt(0).Trim(), out var rg2) ? RawS(rg2.Max, sc) : (short)30000;
+                touch.Add(new TouchFE02Incremental { Page = pid, Vp = vp, Up = stVal >= 0, Loop = false, Step = RawU(Math.Abs(stVal), sc), Min = mn, Max = mx, X1 = r.X1, Y1 = r.Y1, X2 = r.X2, Y2 = r.Y2 });
+            }
+        }
+        else if (act.Equals("SetTag", StringComparison.OrdinalIgnoreCase) && prm.Contains('='))
         {
             var kv = prm.Split('=', 2);
             var (vp, sc) = Tag(kv.ElementAt(0).Trim(), node.Id);
